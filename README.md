@@ -155,7 +155,8 @@ First load the firmware and try everything on the table.
 4. Put a cable tie round the float's cable inside the case, so that it cannot be pulled out.
 5. Stick the antenna flat inside the hood, on the long wall that will be away from the wall of the house.
 6. Screw the sunshade to the hood through the spacers with the four M2.5 × 12 mm screws and nuts, and lead the panel's wires down through the sleeve. Bond in the panel, and seal its edge, the sleeve and the screws with silicone.
-7. Plug in the battery and close the hood with four M2.5 × 10 mm screws. Seal the cable's hole from below.
+7. **Check the battery's plus and minus with a meter before you plug it in.** JST plugs are sold with either wire order, so do not go by the colors or the plug's shape. Plus has to meet the wire to BAT+.
+8. Plug in the battery and close the hood with four M2.5 × 10 mm screws. Seal the cable's hole from below.
 
 ## Fitting it
 
