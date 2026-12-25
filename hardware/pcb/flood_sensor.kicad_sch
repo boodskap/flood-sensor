@@ -1,5 +1,5 @@
 (kicad_sch (version 20250114) (generator "eeschema") (generator_version "9.0") (uuid "a1985fbd-f235-5ce7-b540-d84e4282b4ee") (paper "A3")
-(title_block (title "Flood sensor board") (date "2026-12-25") (rev "0.1") (company "Boodskap, MIT licence") (comment 1 "Untested prototype"))
+(title_block (title "Flood sensor board") (date "2026-12-25") (rev "0.2") (company "Boodskap, MIT licence") (comment 1 "Untested prototype"))
 (lib_symbols (symbol "boodskap:XIAO_nRF52840"
     (exclude_from_sim no)
     (in_bom yes)
@@ -1517,6 +1517,339 @@
             (font
               (size 1.27 1.27))))))
     (embedded_fonts no))
+(symbol "Power_Protection:USBLC6-2SC6"
+    (pin_names
+      (hide yes))
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "U"
+      (at 0.635 5.715 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "USBLC6-2SC6"
+      (at 0.635 3.81 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Package_TO_SOT_SMD:SOT-23-6"
+      (at 1.27 -6.35 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+          (italic yes))
+        (justify left)
+        (hide yes)))
+    (property "Datasheet" "https://www.st.com/resource/en/datasheet/usblc6-2.pdf"
+      (at 1.27 -8.255 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)
+        (hide yes)))
+    (property "Description" "Very low capacitance ESD protection diode, 2 data-line, SOT-23-6"
+      (at 0 0 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "ki_keywords" "usb ethernet video"
+      (at 0 0 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "ki_fp_filters" "SOT?23*"
+      (at 0 0 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (symbol "USBLC6-2SC6_0_0"
+      (circle
+        (center -1.524 0)
+        (radius 0.0001)
+        (stroke
+          (width 0.508)
+          (type default))
+        (fill
+          (type none)))
+      (circle
+        (center -0.508 2.032)
+        (radius 0.0001)
+        (stroke
+          (width 0.508)
+          (type default))
+        (fill
+          (type none)))
+      (circle
+        (center -0.508 -4.572)
+        (radius 0.0001)
+        (stroke
+          (width 0.508)
+          (type default))
+        (fill
+          (type none)))
+      (circle
+        (center 0.508 2.032)
+        (radius 0.0001)
+        (stroke
+          (width 0.508)
+          (type default))
+        (fill
+          (type none)))
+      (circle
+        (center 0.508 -4.572)
+        (radius 0.0001)
+        (stroke
+          (width 0.508)
+          (type default))
+        (fill
+          (type none)))
+      (circle
+        (center 1.524 -2.54)
+        (radius 0.0001)
+        (stroke
+          (width 0.508)
+          (type default))
+        (fill
+          (type none))))
+    (symbol "USBLC6-2SC6_0_1"
+      (polyline
+        (pts
+          (xy -2.54 0)
+          (xy 2.54 0))
+        (stroke
+          (width 0)
+          (type default))
+        (fill
+          (type none)))
+      (polyline
+        (pts
+          (xy -2.54 -2.54)
+          (xy 2.54 -2.54))
+        (stroke
+          (width 0)
+          (type default))
+        (fill
+          (type none)))
+      (polyline
+        (pts
+          (xy -2.032 0.508)
+          (xy -1.016 0.508)
+          (xy -1.524 1.524)
+          (xy -2.032 0.508))
+        (stroke
+          (width 0)
+          (type default))
+        (fill
+          (type none)))
+      (polyline
+        (pts
+          (xy -2.032 -3.048)
+          (xy -1.016 -3.048))
+        (stroke
+          (width 0)
+          (type default))
+        (fill
+          (type none)))
+      (polyline
+        (pts
+          (xy -1.016 1.524)
+          (xy -2.032 1.524))
+        (stroke
+          (width 0)
+          (type default))
+        (fill
+          (type none)))
+      (polyline
+        (pts
+          (xy -1.016 -4.064)
+          (xy -2.032 -4.064)
+          (xy -1.524 -3.048)
+          (xy -1.016 -4.064))
+        (stroke
+          (width 0)
+          (type default))
+        (fill
+          (type none)))
+      (polyline
+        (pts
+          (xy -0.508 -1.143)
+          (xy -0.508 -0.762)
+          (xy 0.508 -0.762))
+        (stroke
+          (width 0)
+          (type default))
+        (fill
+          (type none)))
+      (polyline
+        (pts
+          (xy 0 2.54)
+          (xy -0.508 2.032)
+          (xy 0.508 2.032)
+          (xy 0 1.524)
+          (xy 0 -4.064)
+          (xy -0.508 -4.572)
+          (xy 0.508 -4.572)
+          (xy 0 -5.08))
+        (stroke
+          (width 0)
+          (type default))
+        (fill
+          (type none)))
+      (polyline
+        (pts
+          (xy 0.508 -1.778)
+          (xy -0.508 -1.778)
+          (xy 0 -0.762)
+          (xy 0.508 -1.778))
+        (stroke
+          (width 0)
+          (type default))
+        (fill
+          (type none)))
+      (polyline
+        (pts
+          (xy 1.016 1.524)
+          (xy 2.032 1.524))
+        (stroke
+          (width 0)
+          (type default))
+        (fill
+          (type none)))
+      (polyline
+        (pts
+          (xy 1.016 -3.048)
+          (xy 2.032 -3.048))
+        (stroke
+          (width 0)
+          (type default))
+        (fill
+          (type none)))
+      (polyline
+        (pts
+          (xy 2.032 0.508)
+          (xy 1.016 0.508)
+          (xy 1.524 1.524)
+          (xy 2.032 0.508))
+        (stroke
+          (width 0)
+          (type default))
+        (fill
+          (type none)))
+      (polyline
+        (pts
+          (xy 2.032 -4.064)
+          (xy 1.016 -4.064)
+          (xy 1.524 -3.048)
+          (xy 2.032 -4.064))
+        (stroke
+          (width 0)
+          (type default))
+        (fill
+          (type none))))
+    (symbol "USBLC6-2SC6_1_1"
+      (rectangle
+        (start -2.54 2.794)
+        (end 2.54 -5.334)
+        (stroke
+          (width 0.254)
+          (type default))
+        (fill
+          (type background)))
+      (polyline
+        (pts
+          (xy -0.508 2.032)
+          (xy -1.524 2.032)
+          (xy -1.524 -4.572)
+          (xy -0.508 -4.572))
+        (stroke
+          (width 0)
+          (type default))
+        (fill
+          (type none)))
+      (polyline
+        (pts
+          (xy 0.508 -4.572)
+          (xy 1.524 -4.572)
+          (xy 1.524 2.032)
+          (xy 0.508 2.032))
+        (stroke
+          (width 0)
+          (type default))
+        (fill
+          (type none)))
+      (pin passive line
+        (at -5.08 0 0)
+        (length 2.54)
+        (name "I/O1"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "1"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin passive line
+        (at -5.08 -2.54 0)
+        (length 2.54)
+        (name "I/O2"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "3"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin passive line
+        (at 0 5.08 270)
+        (length 2.54)
+        (name "VBUS"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "5"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin passive line
+        (at 0 -7.62 90)
+        (length 2.54)
+        (name "GND"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "2"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin passive line
+        (at 5.08 0 180)
+        (length 2.54)
+        (name "I/O1"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "6"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin passive line
+        (at 5.08 -2.54 180)
+        (length 2.54)
+        (name "I/O2"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "4"
+          (effects
+            (font
+              (size 1.27 1.27))))))
+    (embedded_fonts no))
 (symbol "power:PWR_FLAG"
     (power)
     (pin_numbers
@@ -1829,7 +2162,7 @@
 (label "+5V" (at 123.19 96.52 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "393689ad-ae7a-56b0-895d-f57bc906fee2"))
 (wire (pts (xy 133.35 96.52) (xy 135.89 96.52)) (stroke (width 0) (type default)) (uuid "1e77f4b0-7a4b-55f5-bc79-516eaa09fb67"))
 (label "SOLAR" (at 135.89 96.52 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "3535b229-da24-57f9-aba5-7c300bfd9b65"))
-(rectangle (start 157.48 83.82) (end 228.60 134.62) (stroke (width 0.15) (type dash)) (fill (type none)) (uuid "dc16e822-6e6f-584d-a1ac-1727ad7adcf1"))
+(rectangle (start 157.48 83.82) (end 264.16 137.16) (stroke (width 0.15) (type dash)) (fill (type none)) (uuid "dc16e822-6e6f-584d-a1ac-1727ad7adcf1"))
 (text "Float's cable (up to 10 m)" (exclude_from_sim no) (at 158.98 82.82 0) (effects (font (size 1.8 1.8)) (justify left bottom)) (uuid "f1b3c54f-6ae7-5f4c-83de-d4fa7e1e2591"))
 (symbol (lib_id "Connector_Generic:Conn_01x04") (at 180.34 111.76 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "11e10ac7-ddfc-531e-b734-bb21af7d85c8")
   (property "Reference" "J4" (at 180.34 105.22 0) (effects (font (size 1.27 1.27))))
@@ -1849,57 +2182,80 @@
   (property "Value" "GND" (at 167.72 116.84 90) (effects (font (size 1.27 1.27))))
   
   (instances (project "flood_sensor" (path "/a1985fbd-f235-5ce7-b540-d84e4282b4ee" (reference "#PWR014") (unit 1)))))
-(symbol (lib_id "Device:R") (at 187.96 111.76 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "2465ff68-5f8b-56b4-84e6-49b74863702a")
-  (property "Reference" "R2" (at 193.56 110.16 0) (effects (font (size 1.27 1.27))))
-  (property "Value" "10k" (at 194.76 112.96 0) (effects (font (size 1.27 1.27))))
-  (property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 187.96 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
-  (property "Datasheet" "" (at 187.96 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
-  (property "Description" "Resistor 10k, 0805" (at 187.96 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
-  (property "MPN" "10k 1% 0805" (at 187.96 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
-  (instances (project "flood_sensor" (path "/a1985fbd-f235-5ce7-b540-d84e4282b4ee" (reference "R2") (unit 1)))))
-(wire (pts (xy 187.96 107.95) (xy 187.96 105.41)) (stroke (width 0) (type default)) (uuid "18ef99bb-e348-5759-8f21-ca4a909f428f"))
-(label "FLOAT_PWR" (at 187.96 105.41 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "966f98c5-d9ab-5553-99a5-5882e7208441"))
-(wire (pts (xy 187.96 115.57) (xy 187.96 118.11)) (stroke (width 0) (type default)) (uuid "3c555b83-6cfe-5e37-9212-6e427979219a"))
-(label "FLOAT" (at 187.96 118.11 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "385f234c-a00e-5df5-a434-aa0c89ff9b10"))
-(symbol (lib_id "Device:R") (at 200.66 111.76 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "bbe0b5e1-ca9a-56ac-9cd6-d76e9086c74b")
-  (property "Reference" "R3" (at 206.26 110.16 0) (effects (font (size 1.27 1.27))))
-  (property "Value" "1k" (at 207.06 112.96 0) (effects (font (size 1.27 1.27))))
-  (property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 200.66 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol (lib_id "Power_Protection:USBLC6-2SC6") (at 200.66 111.76 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "3dee752e-fdcc-5e9c-ae37-ca00d42cc9e3")
+  (property "Reference" "U3" (at 200.66 102.68 0) (effects (font (size 1.27 1.27))))
+  (property "Value" "USBLC6-2SC6" (at 200.66 123.78 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "Package_TO_SOT_SMD:SOT-23-6" (at 200.66 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (property "Datasheet" "" (at 200.66 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
-  (property "Description" "Resistor 1k, 0805" (at 200.66 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
-  (property "MPN" "1k 1% 0805" (at 200.66 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
-  (instances (project "flood_sensor" (path "/a1985fbd-f235-5ce7-b540-d84e4282b4ee" (reference "R3") (unit 1)))))
-(wire (pts (xy 200.66 107.95) (xy 200.66 105.41)) (stroke (width 0) (type default)) (uuid "4bb00655-a78b-5ae8-af63-718cdcb134a6"))
-(label "FLOAT_IN" (at 200.66 105.41 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "5e913b73-218b-552f-b50c-3ae8cacd0035"))
-(wire (pts (xy 200.66 115.57) (xy 200.66 118.11)) (stroke (width 0) (type default)) (uuid "7618a138-449f-5f47-8e5e-bc7b98d6781f"))
-(label "FLOAT" (at 200.66 118.11 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "399043df-9f8f-578e-9f2e-9693a6efea74"))
-(symbol (lib_id "Device:C") (at 213.36 111.76 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "8a1fae69-d8f8-5f3e-b291-b2b9e3241d45")
-  (property "Reference" "C3" (at 218.96 110.16 0) (effects (font (size 1.27 1.27))))
-  (property "Value" "100nF" (at 220.96 112.96 0) (effects (font (size 1.27 1.27))))
-  (property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 213.36 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
-  (property "Datasheet" "" (at 213.36 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
-  (property "Description" "Ceramic capacitor 100nF, X7R 16 V, 0805" (at 213.36 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
-  (property "MPN" "100nF X7R 16 V 0805" (at 213.36 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
-  (instances (project "flood_sensor" (path "/a1985fbd-f235-5ce7-b540-d84e4282b4ee" (reference "C3") (unit 1)))))
-(wire (pts (xy 213.36 107.95) (xy 213.36 105.41)) (stroke (width 0) (type default)) (uuid "448e1dbd-d448-5812-bd86-0a570d68e679"))
-(label "FLOAT_IN" (at 213.36 105.41 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "b429e1f1-8c96-5f50-a03c-4cba26c649df"))
-(wire (pts (xy 213.36 115.57) (xy 213.36 118.11)) (stroke (width 0) (type default)) (uuid "775caba9-965e-5ba8-947d-3bca45258cc6"))
-(symbol (lib_id "power:GND") (at 213.36 118.11 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "6d54ea72-929f-586d-a1ec-ad4539cb0621")
-  (property "Reference" "#PWR015" (at 213.36 113.11 0) (effects (font (size 1.27 1.27)) (hide yes)))
-  (property "Value" "GND" (at 213.36 122.31 0) (effects (font (size 1.27 1.27))))
+  (property "Description" "Protection against static and surges for two wires, SOT-23-6" (at 200.66 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "MPN" "USBLC6-2SC6" (at 200.66 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (instances (project "flood_sensor" (path "/a1985fbd-f235-5ce7-b540-d84e4282b4ee" (reference "U3") (unit 1)))))
+(wire (pts (xy 195.58 111.76) (xy 193.04 111.76)) (stroke (width 0) (type default)) (uuid "c21e87da-95d9-5bd4-8288-91618a7d0338"))
+(label "FLOAT" (at 193.04 111.76 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "129ca45e-df94-5fc1-a7b7-372d2edab33d"))
+(wire (pts (xy 195.58 114.30) (xy 193.04 114.30)) (stroke (width 0) (type default)) (uuid "d87e385b-f69b-5afa-8304-f9b44da324d7"))
+(label "FLOAT" (at 193.04 114.30 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "e196bae7-06c9-5820-bbe4-9e3f3e0c7704"))
+(no_connect (at 200.66 106.68) (uuid "9fd0a0e5-c677-54d2-9f34-495c830c7258"))
+(wire (pts (xy 200.66 119.38) (xy 200.66 121.92)) (stroke (width 0) (type default)) (uuid "9d7c5bbf-4473-5571-ac1b-a7a51680e81e"))
+(symbol (lib_id "power:GND") (at 200.66 121.92 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "6d54ea72-929f-586d-a1ec-ad4539cb0621")
+  (property "Reference" "#PWR015" (at 200.66 116.92 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Value" "GND" (at 200.66 126.12 0) (effects (font (size 1.27 1.27))))
   
   (instances (project "flood_sensor" (path "/a1985fbd-f235-5ce7-b540-d84e4282b4ee" (reference "#PWR015") (unit 1)))))
-(symbol (lib_id "power:PWR_FLAG") (at 20.32 154.94 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "ee9ccb97-aaa5-55bb-96a7-82cbffa5be1d")
-  (property "Reference" "#FLG01" (at 20.32 149.94 0) (effects (font (size 1.27 1.27)) (hide yes)))
-  (property "Value" "PWR_FLAG" (at 20.32 159.94 0) (effects (font (size 1.27 1.27))))
-  
-  (instances (project "flood_sensor" (path "/a1985fbd-f235-5ce7-b540-d84e4282b4ee" (reference "#FLG01") (unit 1)))))
-(wire (pts (xy 20.32 154.94) (xy 20.32 157.48)) (stroke (width 0) (type default)) (uuid "4e9f2211-1028-5a90-8ecc-3bd288e521fe"))
-(symbol (lib_id "power:GND") (at 20.32 157.48 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "62a63873-e69d-5f7e-b3b1-e841e5756da6")
-  (property "Reference" "#PWR016" (at 20.32 152.48 0) (effects (font (size 1.27 1.27)) (hide yes)))
-  (property "Value" "GND" (at 20.32 161.68 0) (effects (font (size 1.27 1.27))))
+(wire (pts (xy 205.74 111.76) (xy 208.28 111.76)) (stroke (width 0) (type default)) (uuid "b8490eef-c123-52e8-9725-3a104285d525"))
+(label "FLOAT" (at 208.28 111.76 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "25655e8a-a472-5562-8e6d-5d2c026603cb"))
+(wire (pts (xy 205.74 114.30) (xy 208.28 114.30)) (stroke (width 0) (type default)) (uuid "d3d5f99d-e4fb-5404-a294-0619a5fe0f30"))
+(label "FLOAT" (at 208.28 114.30 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "bda12b7c-d24a-50a0-9f0f-3fb305a741e9"))
+(symbol (lib_id "Device:R") (at 223.52 111.76 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "2465ff68-5f8b-56b4-84e6-49b74863702a")
+  (property "Reference" "R2" (at 229.12 110.16 0) (effects (font (size 1.27 1.27))))
+  (property "Value" "10k" (at 230.32 112.96 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 223.52 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Datasheet" "" (at 223.52 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Description" "Resistor 10k, 0805" (at 223.52 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "MPN" "10k 1% 0805" (at 223.52 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (instances (project "flood_sensor" (path "/a1985fbd-f235-5ce7-b540-d84e4282b4ee" (reference "R2") (unit 1)))))
+(wire (pts (xy 223.52 107.95) (xy 223.52 105.41)) (stroke (width 0) (type default)) (uuid "d6901d1e-c8f9-5aa3-8f79-cacd1e1c8474"))
+(label "FLOAT_PWR" (at 223.52 105.41 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "d5201354-811b-5332-8b0d-ec462734801f"))
+(wire (pts (xy 223.52 115.57) (xy 223.52 118.11)) (stroke (width 0) (type default)) (uuid "8fa4ecd9-cf2a-5bf1-a0ca-6c29418cadff"))
+(label "FLOAT" (at 223.52 118.11 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "6a8d6c0a-f16f-5550-a781-ec6c184adea5"))
+(symbol (lib_id "Device:R") (at 236.22 111.76 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "bbe0b5e1-ca9a-56ac-9cd6-d76e9086c74b")
+  (property "Reference" "R3" (at 241.82 110.16 0) (effects (font (size 1.27 1.27))))
+  (property "Value" "1k" (at 242.62 112.96 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 236.22 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Datasheet" "" (at 236.22 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Description" "Resistor 1k, 0805" (at 236.22 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "MPN" "1k 1% 0805" (at 236.22 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (instances (project "flood_sensor" (path "/a1985fbd-f235-5ce7-b540-d84e4282b4ee" (reference "R3") (unit 1)))))
+(wire (pts (xy 236.22 107.95) (xy 236.22 105.41)) (stroke (width 0) (type default)) (uuid "812f9987-c23c-5d87-976c-af97923712d4"))
+(label "FLOAT_IN" (at 236.22 105.41 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "af13f2d8-5278-5613-8d84-49de201eb109"))
+(wire (pts (xy 236.22 115.57) (xy 236.22 118.11)) (stroke (width 0) (type default)) (uuid "fd961175-fd86-5e1b-afc3-e4d26287fdaf"))
+(label "FLOAT" (at 236.22 118.11 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "3e51c0f6-b965-5373-907c-38f37e077656"))
+(symbol (lib_id "Device:C") (at 248.92 111.76 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "8a1fae69-d8f8-5f3e-b291-b2b9e3241d45")
+  (property "Reference" "C3" (at 254.52 110.16 0) (effects (font (size 1.27 1.27))))
+  (property "Value" "100nF" (at 256.52 112.96 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 248.92 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Datasheet" "" (at 248.92 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Description" "Ceramic capacitor 100nF, X7R 16 V, 0805" (at 248.92 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "MPN" "100nF X7R 16 V 0805" (at 248.92 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (instances (project "flood_sensor" (path "/a1985fbd-f235-5ce7-b540-d84e4282b4ee" (reference "C3") (unit 1)))))
+(wire (pts (xy 248.92 107.95) (xy 248.92 105.41)) (stroke (width 0) (type default)) (uuid "3ee7a242-f4ff-5b9d-86a3-e817b6939db3"))
+(label "FLOAT_IN" (at 248.92 105.41 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "00dcdc28-bc8b-5ec6-a523-643a82fb7ab5"))
+(wire (pts (xy 248.92 115.57) (xy 248.92 118.11)) (stroke (width 0) (type default)) (uuid "acd90e0c-b28f-5797-a4ab-af5088d381b8"))
+(symbol (lib_id "power:GND") (at 248.92 118.11 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "62a63873-e69d-5f7e-b3b1-e841e5756da6")
+  (property "Reference" "#PWR016" (at 248.92 113.11 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Value" "GND" (at 248.92 122.31 0) (effects (font (size 1.27 1.27))))
   
   (instances (project "flood_sensor" (path "/a1985fbd-f235-5ce7-b540-d84e4282b4ee" (reference "#PWR016") (unit 1)))))
-(text "PROTOTYPE. This board has not been made or tested. Someone qualified must review it before it is ordered.\nNo mains voltage on this board.\nPins as in flood_sensor.ino: D6 feeds the float's cable for a moment, D0 measures it.\nIn the float's cup, not on this board: 2.2 k in series with the switch and 10 k across it." (exclude_from_sim no) (at 35.32 149.94 0) (effects (font (size 1.8 1.8)) (justify left top)) (uuid "cf933dab-2621-5f76-a288-848a64cddadb"))
+(symbol (lib_id "power:PWR_FLAG") (at 20.32 157.48 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "ee9ccb97-aaa5-55bb-96a7-82cbffa5be1d")
+  (property "Reference" "#FLG01" (at 20.32 152.48 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Value" "PWR_FLAG" (at 20.32 162.48 0) (effects (font (size 1.27 1.27))))
+  
+  (instances (project "flood_sensor" (path "/a1985fbd-f235-5ce7-b540-d84e4282b4ee" (reference "#FLG01") (unit 1)))))
+(wire (pts (xy 20.32 157.48) (xy 20.32 160.02)) (stroke (width 0) (type default)) (uuid "4a864e13-7adc-50e0-a703-c3eb2507a38a"))
+(symbol (lib_id "power:GND") (at 20.32 160.02 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "c40d5d6b-184b-5185-8006-6fd260e9a5f9")
+  (property "Reference" "#PWR017" (at 20.32 155.02 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Value" "GND" (at 20.32 164.22 0) (effects (font (size 1.27 1.27))))
+  
+  (instances (project "flood_sensor" (path "/a1985fbd-f235-5ce7-b540-d84e4282b4ee" (reference "#PWR017") (unit 1)))))
+(text "PROTOTYPE. This board has not been made or tested. Someone qualified must review it before it is ordered.\nNo mains voltage on this board.\nPins as in flood_sensor.ino: D6 feeds the float's cable for a moment, D0 measures it.\nIn the float's cup, not on this board: 2.2 k in series with the switch and 10 k across it." (exclude_from_sim no) (at 35.32 152.48 0) (effects (font (size 1.8 1.8)) (justify left top)) (uuid "cf933dab-2621-5f76-a288-848a64cddadb"))
 (sheet_instances (path "/" (page "1")))
 (embedded_fonts no))

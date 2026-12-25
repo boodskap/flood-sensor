@@ -151,6 +151,7 @@ The files are in [`hardware/pcb`](hardware/pcb): a KiCad 9 project, the [schemat
 - **The XIAO's D0 pin stays whole.** The board does not connect it to the radio board, so the cut is only for hand wiring.
 - A transistor (Q1) is meant to keep a battery with swapped wires away from the XIAO. Check the wires with a meter all the same.
 - The zener and the diode are flat types with the same values, and the radio board has two capacitors at its supply.
+- A surge protection chip (U3, USBLC6-2SC6) sits right at the float cable's plug. It is meant to take static and the spikes that distant lightning puts on the cable. It does not help against a direct or near strike. The hand wiring does not have it.
 - **The 2.2 kΩ and one 10 kΩ resistor still belong in the float's cup,** as in the wiring diagram. They are not on the board.
 
 **Ordering**
@@ -315,7 +316,7 @@ Solar charging stops while the battery is above 40 °C, which on a hot day can m
 
   A poor print could break at about 60 N (6 kg). The guard, the screws, the wall plugs, fast water and floating timber were not checked. Do not put it where it could fall on somebody.
 - **Do not use a case bracket, float mount or hood printed from files older than 25 December 2026, 23:00 India time.** The first brackets were too weak. The new hood is 3 mm taller, for the circuit board, and pulls harder on its bracket, so that has a thicker shelf now.
-- **Lightning.** A long cable outdoors near a storm can destroy the electronics. The 1 kΩ resistor and the capacitor are no lightning protection.
+- **Lightning.** A long cable outdoors near a storm can destroy the electronics. The 1 kΩ resistor and the capacitor are no lightning protection. The circuit board's surge chip is only for static and distant storms, and does not change this.
 - **Dirty water.** Oil, sewage, salt and cold were not tested. Wash your hands after you clean the guard. Do not use it in drinking water, or where fuel or gas can collect.
 - **Radio rules.** The home link uses 865.4 MHz, in India's licence-exempt 865 to 868 MHz band. Other countries have other rules. Readings to the home receiver are signed, so they cannot be forged without your key, but they are not encrypted.
 
@@ -335,7 +336,7 @@ A snug cardboard box, 320 x 300 x 140 mm inside, with pockets cut from flat ther
 - A sealed probe from the factory, moulded onto its cable, with a pressure or capacitive sensor that measures the depth and cannot get stuck.
 - A way to test itself, such as a coil that lifts the float, so that nobody has to remember the monthly test.
 - Two or three heights on one cable, and a faster report rate while the water rises.
-- Protection against surges on the cable, and a case that survives being under water (IP67 or better).
+- Tested protection against surges on the cable, and a case that survives being under water (IP67 or better).
 - A receiver with its own battery and a mobile network link, and a warning when a sensor falls silent.
 - A cell for high temperatures, or lithium iron phosphate, and a charger with a temperature sensor.
 - A different key in each unit, set at the factory, and encryption on the home link too.
