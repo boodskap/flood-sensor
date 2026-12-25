@@ -5,9 +5,9 @@ part "Float mount" {
   made by print(walls: 6, infill: 60)
   or made by print(walls: 6, infill: 60), material "PETG"
 
-  param plate_w = 78 mm in 74..110 mm "Wall plate width"
+  param plate_w = 100 mm in 96..130 mm "Wall plate width"
   param plate_h = 104 mm in 100..160 mm "Wall plate height"
-  param plate_t = 9 mm in 6..12 mm "Wall plate thickness"
+  param plate_t = 13 mm in 9..14 mm "Wall plate thickness"
   param thread_d = 10.5 mm in 8..18 mm "Hole for the float switch's thread"
   param cup = 32 mm in 28..40 mm "Room for the nut and the joints"
   let floor_t = 4 mm
@@ -22,7 +22,7 @@ part "Float mount" {
   // on the guard goes straight into it
   sketch ear_plan on xy { ears = rect(66 mm, back_y - 1 mm + 7.5 mm, center: [0, (back_y - 1 mm - 7.5 mm) / 2], corner: [7 mm, 7 mm, 0, 0]) }
   ears = extrude(ear_plan, 14 mm)
-  // Plate against the wall or post
+  // Plate against the wall
   sketch plate_plan on xz(-back_y) { outline = rect(plate_w, plate_h, center: [0, plate_h / 2], corner: [6 mm, 6 mm, 0, 0]) }
   plate = extrude(plate_plan, plate_t)
   // Eases the corners where a knock would tear the cup off the plate
@@ -36,18 +36,15 @@ part "Float mount" {
   thread_hole = hole(cup_body.bottom, at: [0, 0], d: thread_d)
   // Pilots for the guard's two M2.5 x 10 screws
   pilots = hole(ears.bottom, at: [[-27 mm, 0], [27 mm, 0]], d: 2.1 mm, depth: 8 mm)
-  // Shallow channel, so that the plate sits firmly on a round pipe or post
-  sketch channel_plan on plate.start { channel = rect(24 mm, plate_h + 2 mm, center: [0, plate_h / 2]) }
-  channel = cut(channel_plan, depth: 3 mm)
   // Four screws of 5 mm, beside and above the cup where a screwdriver reaches them.
-  // why: the lower two sit beside the cup, because a knock on the guard broke the plate when they were higher
-  screws = hole(plate.end, at: [[-30 mm, back_y - plate_t, 25 mm], [30 mm, back_y - plate_t, 25 mm], [-22 mm, back_y - plate_t, 90 mm], [22 mm, back_y - plate_t, 90 mm]], d: 5.5 mm)
-  // Or two steel bands up to 13 mm wide around a post
-  sketch band_plan on xz(-back_y + plate_t) { bands = repeat(rect(3.5 mm, 14 mm, corner: 1 mm), at: [[-33 mm, 50 mm], [33 mm, 50 mm], [-33 mm, 88 mm], [33 mm, 88 mm]]) }
-  bands = cut(band_plan)
+  // why: the lower two sit low beside the ears, because a pull on the guard broke the plate when they were higher
+  screws = hole(plate.end, at: [[-41 mm, back_y - plate_t, 14 mm], [41 mm, back_y - plate_t, 14 mm], [-22 mm, back_y - plate_t, 90 mm], [22 mm, back_y - plate_t, 90 mm]], d: 5.5 mm)
   // Cable ties hold the cable here, so that a pull does not reach the joints
   sketch tie_plan on xz(-back_y + plate_t) { ties = repeat(rect(2 mm, 5 mm), at: [[-5 mm, 52 mm], [5 mm, 52 mm], [-5 mm, 88 mm], [5 mm, 88 mm]]) }
   ties = cut(tie_plan)
+  // Room for the ties behind the plate
+  sketch tie_groove_plan on plate.start { grooves = repeat(rect(12 mm, 6 mm), at: [[0, 52 mm], [0, 88 mm]]) }
+  tie_grooves = cut(tie_groove_plan, depth: 2.5 mm)
 
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
   frame wall_face = place(origin: [0, back_y, 0], z: [0, 1, 0], x: [1, 0, 0])

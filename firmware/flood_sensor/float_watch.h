@@ -8,6 +8,11 @@
 //   cable cut                   nothing  3.3 V, which reads as the highest value
 //   cable shorted               0        0 V
 //
+// While the pin gives no power, the input must read 0 V. The radio board has a 10 k resistor from D0
+// to 3.3 V. If the XIAO's D0 pin was not cut before the boards were joined, that resistor shifts all
+// four voltages: a shorted cable would look like low water, and low water like a flood. It also
+// leaves 0.26 V or more on the input without power, and that is how the mistake is noticed.
+//
 // It uses no Arduino code, so it can also be tested on a computer. Times are millis(), and only
 // differences are used.
 #pragma once
@@ -17,7 +22,10 @@ enum class Float : uint8_t { kDown, kUp, kFault };
 
 // The limits are far from the four voltages, which leaves room for 5 % resistors, a wet connector
 // and a supply that sinks a little with the battery.
-inline Float floatFrom(uint16_t mv) {
+// `restMv` is the input without power, and `mv` with it.
+constexpr uint16_t kMostRestMv = 150;
+inline Float floatFrom(uint16_t restMv, uint16_t mv) {
+  if (restMv > kMostRestMv) return Float::kFault;
   if (mv < 250 || mv > 2500) return Float::kFault;
   return mv < 1150 ? Float::kDown : Float::kUp;
 }

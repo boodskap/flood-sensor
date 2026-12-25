@@ -51,7 +51,7 @@
     ],
     "at": [
      0,
-     73,
+     75,
      -133
     ],
     "look": "brick"
@@ -65,7 +65,7 @@
     ],
     "at": [
      37.4,
-     11,
+     13,
      -303
     ],
     "look": "water"
@@ -74,13 +74,13 @@
     "name": "cable_top",
     "cylinder": [
      2.5,
-     122
+     136
     ],
     "axis": "z",
     "at": [
      0,
      0,
-     -56
+     -63
     ],
     "look": "black"
    },
@@ -88,13 +88,13 @@
     "name": "cable_side",
     "cylinder": [
      2.5,
-     41
+     38
     ],
     "axis": "y",
     "at": [
      0,
-     18,
-     -117
+     16.5,
+     -131
     ],
     "look": "black"
    },
@@ -102,13 +102,13 @@
     "name": "cable",
     "cylinder": [
      2.5,
-     123
+     109
     ],
     "axis": "z",
     "at": [
      0,
-     36,
-     -176
+     33,
+     -183
     ],
     "look": "black"
    }
@@ -163,11 +163,6 @@
     "Flood water",
     "lifts the float",
     "l"
-   ],
-   "wall": [
-    "Wall",
-    "",
-    "r"
    ]
   }
  },

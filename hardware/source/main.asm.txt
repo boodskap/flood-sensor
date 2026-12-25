@@ -35,6 +35,6 @@ assembly "Solar flood sensor" {
   joint lift = prismatic(float_switch.slide, float.foot, limit: 0 mm..8 mm, at: 0 mm, same_way: true)
 
   // The float mount goes low on the same wall, up to 10 m of cable away. Here it is drawn close by.
-  frame float_place = place(origin: [0, 36 mm, -250 mm], z: [0, 0, 1])
+  frame float_place = place(origin: [0, 33 mm, -250 mm], z: [0, 0, 1])
   joint float_at = fixed(float_place, float_mount.seat, same_way: true)
 }

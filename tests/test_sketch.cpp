@@ -10,11 +10,16 @@ uint16_t fakeBatteryMv = 4000;
 enum Cable { kWhole, kCut, kShorted };
 static Cable cable = kWhole;
 static bool afloat = false;
+static bool pinNotCut = false;  // the radio board's 10 k from D0 to 3.3 V is still connected
 static double supply = 3.3, top = 10000, series = 2200, across = 10000, wetJoint = 0;
 int fakeFloatReading() {
   double low = series + (afloat ? across : 0);
   if (wetJoint > 0) low = low * wetJoint / (low + wetJoint);
-  const double volts = cable == kCut ? supply : cable == kShorted ? 0 : supply * low / (low + top);
+  // Conductances, in 1/ohm. The input itself takes no current, so 1 k matters only with the pull-up
+  const double cableG = cable == kCut ? 0 : cable == kShorted ? 1e3 : 1 / low;
+  const double pullG = pinNotCut ? 1 / (10000.0 + 1000) : 0;
+  const double atCable = supply * ((fakePower ? 1 / top : 0) + pullG) / (1 / top + pullG + cableG);
+  const double volts = pinNotCut ? atCable + (supply - atCable) / 11 : atCable;
   const int raw = static_cast<int>(volts / 3.0 * 4096);
   return raw > 4095 ? 4095 : raw;
 }
@@ -169,9 +174,33 @@ int main() {
     CHECK(readFloat() == Float::kFault);
     cable = kWhole;
   }
+  // The D0 pin was not cut: a fault in every state, never "all is well" and never a flood
+  for (int i = 0; i < 128; i++) {
+    top = 10000 * (i & 1 ? 1.05 : 0.95);
+    series = 2200 * (i & 2 ? 1.05 : 0.95);
+    across = 10000 * (i & 4 ? 1.05 : 0.95);
+    supply = i & 8 ? 3.4 : 2.9;
+    afloat = i & 16;
+    cable = i < 32 ? kWhole : i < 64 ? kCut : kShorted;
+    pinNotCut = true;
+    CHECK(readFloat() == Float::kFault);
+    pinNotCut = false;
+  }
+  cable = kWhole;
   top = across = 10000;
   series = 2200;
   supply = 3.3;
+
+  afloat = false;
+  fakeMs += 60000;
+  sleepMs(10 * 60000);
+  CHECK(!water.fault());
+  pinNotCut = true;
+  sleepMs(40000);
+  CHECK(water.fault() && !water.high());
+  pinNotCut = false;
+  sleepMs(40000);
+  CHECK(!water.fault());
 
   // How wet may the joint be before high water goes unseen? For the README
   afloat = true;

@@ -45,7 +45,7 @@ The pictures are drawn from the 3D model. Small details on the bought boards are
 
 ## Parts and cost
 
-About **₹3,050** for one sensor, before delivery. Prices were seen on Indian shops' pages in December 2026, and those marked "est." are our estimates. The home receiver is separate and costs about ₹3,100. One receiver serves all your sensors.
+About **₹3,200** for one sensor, before delivery. Prices were seen on Indian shops' pages in December 2026, and those marked "est." are our estimates. The home receiver is separate and costs about ₹3,100. One receiver serves all your sensors.
 
 | Part | About ₹ |
 |---|---|
@@ -60,8 +60,8 @@ About **₹3,050** for one sensor, before delivery. Prices were seen on Indian s
 | 1N4733A zener diode, 5.1 V 1 W ([pack of 5](https://www.electroncomponents.com/5V1-Zener-Diode-1W-IN4733)) | 15 |
 | Resistors: two 10 kΩ, one 2.2 kΩ, one 1 kΩ. Capacitor 100 nF | 10 (est.) |
 | 5 m of round two-core outdoor cable, up to 6 mm thick | 120 (est.) |
-| About 240 g of ASA filament | 240 (est.) |
-| Stainless screws, M2.5: eight × 12 mm countersunk, four nuts, six × 10 mm pan head, **three × 14 mm pan head for the tray**. Eight 5 mm screws with wall plugs, or steel bands | 130 (est.) |
+| About 390 g of ASA filament | 390 (est.) |
+| Stainless screws, M2.5: four × 12 mm countersunk with nuts, six × 10 mm pan head, **seven × 14 mm pan head for the tray and the case**. Eight 5 × 50 mm screws with wall plugs | 130 (est.) |
 | Neutral-cure silicone, cable ties, foam tape, thin wire, heat-shrink tube | 100 (est.) |
 
 ## Printing
@@ -78,7 +78,7 @@ Print in ASA, which stands the sun, with a 0.4 mm nozzle and 0.2 mm layers. By o
 | `tray` | 1 | 3, 40% |
 | `wire_sleeve` | 1 | 4, 100% |
 | `spacer_print_4` | 4 | 4, 100% |
-| `case_bracket` | 1 | 5, 40% |
+| `case_bracket` | 1 | 6, 60% |
 | `float_mount` | 1 | 6, 60% |
 | `float_guard` | 1 | 4, 60% |
 
@@ -108,9 +108,21 @@ The diagram is also in [a PDF](docs/wiring_diagram.pdf) for printing.
 | **In the cup:** 10 kΩ | Across the float switch's two wires |
 | **In the cup:** cable, second wire | Float switch, other wire |
 
+### First: cut the D0 pin
+
+The radio board has a resistor of its own, 10 kΩ from D0 to 3.3 V. It would shift the float's readings, so that low water could look like a flood and a shorted cable like low water. It would also use about 6 mAh a day, four times what the sensor needs. So do this **before you join the two boards:**
+
+1. Cut the XIAO's D0 pin flush with its black strip, so that it cannot enter the radio board. D0 is the first pin on the left with the USB socket at the top. If the pins are not soldered yet, pull that one out of the strip instead.
+2. Solder the wire for D0 to the XIAO itself.
+3. Join the boards. Before the float, the battery and USB are connected, measure between D0 and 3V3. **If the meter shows about 10 kΩ, the pin is still connected.**
+
+The program looks for this mistake too: it then reports "needs checking" and not the water. That is no replacement for the meter, because it was only tested on a computer.
+
+### The rest
+
 The radio board uses D1 to D5 and D8 to D10, so leave those free. The BAT pads are under the XIAO: solder that lead before the radio board covers them.
 
-**Why two resistors at the float?** They give each state its own voltage at D0, which the sensor reads for a moment every two seconds:
+**Why two resistors at the float?** They give each state its own voltage at D0, which the sensor reads for a moment every two seconds. These are right only with the D0 pin cut:
 
 | State | Resistance of the cable's end | At D0, about |
 |---|---|---|
@@ -157,7 +169,7 @@ First load the firmware and try everything on the table.
 
 ![Inside of the case: the tray with the radio, over the battery, on the bracket](docs/images/inside.png)
 
-1. Screw the case base to its bracket from below, with four countersunk M2.5 × 12 mm screws. A long side of the case faces the wall. Bring the float's cable up through the bracket and the base.
+1. Screw the case base to its bracket from below, with four M2.5 × 14 mm pan head screws. Their heads sink into the shelf. A long side of the case faces the wall. Bring the float's cable up through the bracket and the base.
 2. Strap both boards to the tray, and **finish all soldering before the battery goes into the case.** If you have to change the battery's plug, cut and solder one wire at a time, so that the two never touch.
 3. Tape the battery to the base with the heat switch touching it, then screw the tray over them with three **M2.5 × 14 mm** screws. Shorter ones barely grip, and the boards could then shift onto the battery.
 4. Put a cable tie round the float's cable inside the case, so that it cannot be pulled out.
@@ -171,10 +183,10 @@ First load the firmware and try everything on the table.
 1. **Do it on a dry day,** and look for hidden cables and pipes before you drill.
 2. **Find the height at which it warns.** Hold the float mount in a bucket, add water slowly, and mark on the guard where the water stands when the receiver's page says that the water is rising. Expect a line about 2 cm below the cup. This is your warning line, because floats differ.
 3. **Choose the warning height.** Low enough to leave you time, and high enough that a normal heavy shower does not reach it. The guard has to end at least 1 cm above the ground, so the lowest height is about 4 cm. A place where water stands still is better than one where it rushes past.
-4. **Fix the float mount** upright with the guard below, to a wall or a firm post. Use four 5 mm screws, or two steel bands up to 13 mm wide. Keep it out of the way of feet and wheels.
-5. **Fix the case** well above the highest water that you can imagine, where the panel gets sun for some hours a day. The case sheds rain but is not made to go under water. For a basement, put the case outside or at a window and lead the cable down.
+4. **Fix the float mount** upright with the guard below, to a wall or a firm post. Use four 5 mm screws. **Do not hang it or the case on steel bands:** in our simulation both were too weak that way. Keep it out of the way of feet and wheels.
+5. **Fix the case** with four 5 mm screws, well above the highest water that you can imagine, where the panel gets sun for some hours a day. The case sheds rain but is not made to go under water. For a basement, put the case outside or at a window and lead the cable down.
 6. Tie the cable to the wall, and let it hang in a loop below the case, so that rain drips off the loop.
-7. Lift the float with a finger from below for 15 seconds. The receiver's page should say that the water is rising. Let go, and it should say that it has gone after about five minutes.
+7. Lift the float with a finger from below for 15 seconds. The receiver's page should say that the water is rising. Let go, and it should say that it has gone after about five minutes. **Do this test on every unit.** If the page says that the sensor needs checking, look at the cable, the resistors and the cut D0 pin.
 
 **Every month, and before the monsoon:** lift the float as in step 7, and rinse out mud, leaves and insects. Two screws take the guard off. A float that is stuck in dirt cannot warn you, and the sensor cannot notice that by itself.
 
@@ -223,6 +235,8 @@ LoRaWAN allows only a little sending each hour. The first warning normally still
 | 24 hourly reports | 0.25 |
 | **Together** | **about 1.4** |
 
+These figures are for a unit with the [D0 pin cut](#first-cut-the-d0-pin). Without the cut, about 6 mAh a day more is used, and the battery would last less than two months.
+
 Each day of high water adds about 1.5 mAh for the repeated reports. Sums like these tend to be hopeful, and heat and a weak radio link shorten the life. The panel gives up to 60 mA, so an hour of good sun should be far more than a day's use. Below 3.55 V the receiver says that the battery is low.
 
 Solar charging stops while the battery is above 40 °C, which on a hot day can mean that it charges only in the morning and evening. To charge by hand, take the hood off and use the XIAO's USB-C socket, indoors. The heat switch does not act on USB charging.
@@ -238,7 +252,17 @@ Solar charging stops while the battery is above 40 °C, which on a hot day can m
 - **No receiver, no message.** Storms bring power cuts. If the receiver, its power or your internet is off, no warning reaches you, though the sensor keeps trying. The receiver shows a warning on its display and web page. For a message on your phone, set one up in Boodskap or on your LoRaWAN network. Put the receiver and the Wi-Fi router on a small battery backup, and high up.
 - **Silence is not good news.** If the hourly reports stop, look at the sensor.
 - **Water blocks the radio.** If the case itself goes under, it falls silent.
-- **Strength is only a calculation.** In a computer check of the float mount, held by four screws at 60 °C, a sideways push of 100 N (about 10 kg) on the guard gave an estimated 3.1 times the strength it needs. A poor print could break at about that push. The guard, the bands, the screws, fast water and floating timber were not checked.
+- **Strength is only a calculation.** We simulated both wall parts in ASA at 60 °C, each on four screws in a flat wall, with short pushes of 100 N (about 10 kg). These are the estimated factors, and we aimed for at least 2:
+
+  | Load | Case bracket | Float mount |
+  |---|---|---|
+  | Pushed down | 5.3 | 4.8 |
+  | Pulled off the wall | 2.1 | 2.3 |
+  | Pushed sideways | 3.0 | 5.4 |
+  | The case's weight for ten years | 8.3 | not simulated |
+
+  A poor print could break at about 60 N (6 kg). The guard, the screws, the wall plugs, fast water and floating timber were not checked. Do not put it where it could fall on somebody.
+- **Brackets printed before 25 December 2026, 22:40 India time, are too weak.** Do not use them. The new ones have no slots for bands.
 - **Lightning.** A long cable outdoors near a storm can destroy the electronics. The 1 kΩ resistor and the capacitor are no lightning protection.
 - **Dirty water.** Oil, sewage, salt and cold were not tested. Wash your hands after you clean the guard. Do not use it in drinking water, or where fuel or gas can collect.
 - **Radio rules.** The home link uses 865.4 MHz, in India's licence-exempt 865 to 868 MHz band. Other countries have other rules. Readings to the home receiver are signed, so they cannot be forged without your key, but they are not encrypted.

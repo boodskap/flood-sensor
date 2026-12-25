@@ -27,6 +27,6 @@ assembly "On a wall" {
   // Rising water lifts the float
   joint lift = prismatic(float_switch.slide, float.foot, limit: 0 mm..8 mm, at: 0 mm, same_way: true)
 
-  joint case_at = fixed(wall.case_place, case_bracket.post_face)
+  joint case_at = fixed(wall.case_place, case_bracket.wall_face)
   joint float_at = fixed(wall.float_place, float_mount.wall_face)
 }
