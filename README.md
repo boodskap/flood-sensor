@@ -33,7 +33,15 @@ For a leak on an indoor floor, the [leak sensor](https://github.com/boodskap/lea
 
 ## Contents
 
-[Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Loading the firmware](#loading-the-firmware) · [Making the float](#making-the-float) · [Putting the case together](#putting-the-case-together) · [Fitting it](#fitting-it) · [Setting it up](#setting-it-up) · [LoRaWAN](#using-a-lorawan-gateway) · [Battery](#battery) · [Limits](#limits) · [To make this a product](#to-make-this-a-product)
+[How it fits together](#how-it-fits-together) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Loading the firmware](#loading-the-firmware) · [Making the float](#making-the-float) · [Putting the case together](#putting-the-case-together) · [Fitting it](#fitting-it) · [Setting it up](#setting-it-up) · [LoRaWAN](#using-a-lorawan-gateway) · [Battery](#battery) · [Limits](#limits) · [To make this a product](#to-make-this-a-product)
+
+## How it fits together
+
+![Cutaway of the flood sensor on a wall: the solar case on its bracket, the cable, and the float in its guard, lifted by flood water](docs/images/cutaway.png)
+
+![Exploded view of the flood sensor with its parts named](docs/images/exploded.png)
+
+The pictures are drawn from the 3D model. Small details on the bought boards are simplified. The cable's wires, diode, zener and resistors are not shown; they are under [Wiring](#wiring).
 
 ## Parts and cost
 
@@ -53,7 +61,7 @@ About **₹3,050** for one sensor, before delivery. Prices were seen on Indian s
 | Resistors: two 10 kΩ, one 2.2 kΩ, one 1 kΩ. Capacitor 100 nF | 10 (est.) |
 | 5 m of round two-core outdoor cable, up to 6 mm thick | 120 (est.) |
 | About 240 g of ASA filament | 240 (est.) |
-| Stainless screws, M2.5: four × 12 mm countersunk with nuts, four × 10 mm countersunk, six × 10 mm pan head, **three × 14 mm pan head for the tray**. Eight 5 mm screws with wall plugs, or steel bands | 130 (est.) |
+| Stainless screws, M2.5: eight × 12 mm countersunk, four nuts, six × 10 mm pan head, **three × 14 mm pan head for the tray**. Eight 5 mm screws with wall plugs, or steel bands | 130 (est.) |
 | Neutral-cure silicone, cable ties, foam tape, thin wire, heat-shrink tube | 100 (est.) |
 
 ## Printing
@@ -149,7 +157,7 @@ First load the firmware and try everything on the table.
 
 ![Inside of the case: the tray with the radio, over the battery, on the bracket](docs/images/inside.png)
 
-1. Screw the case base to its bracket from below, with four countersunk M2.5 × 10 mm screws. A long side of the case faces the wall. Bring the float's cable up through the bracket and the base.
+1. Screw the case base to its bracket from below, with four countersunk M2.5 × 12 mm screws. A long side of the case faces the wall. Bring the float's cable up through the bracket and the base.
 2. Strap both boards to the tray, and **finish all soldering before the battery goes into the case.** If you have to change the battery's plug, cut and solder one wire at a time, so that the two never touch.
 3. Tape the battery to the base with the heat switch touching it, then screw the tray over them with three **M2.5 × 14 mm** screws. Shorter ones barely grip, and the boards could then shift onto the battery.
 4. Put a cable tie round the float's cable inside the case, so that it cannot be pulled out.

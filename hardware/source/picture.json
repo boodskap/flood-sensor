@@ -1,0 +1,262 @@
+{
+ "model": "model.json",
+ "out": "out",
+ "looks": {
+  "base": "white",
+  "hood": "white",
+  "shade": "white",
+  "tray": "teal",
+  "spacers": "white",
+  "wire_sleeve": "grey",
+  "battery": "lipo",
+  "heat_switch": "black",
+  "radio": "xiao_radio",
+  "panel": "solar_panel",
+  "case_bracket": "blue",
+  "float_mount": "blue",
+  "float_guard": "blue",
+  "float_switch": "grey",
+  "float": "orange"
+ },
+ "cutaway": {
+  "cut": [
+   "base",
+   "hood",
+   "tray",
+   "shade",
+   "spacers",
+   "wire_sleeve",
+   "case_bracket",
+   "float_mount",
+   "float_guard",
+   "wall"
+  ],
+  "plane": {
+   "axis": "x",
+   "at": 0,
+   "remove": "-"
+  },
+  "view": [
+   -1,
+   -0.45,
+   0.22
+  ],
+  "scene": [
+   {
+    "name": "wall",
+    "box": [
+     150,
+     24,
+     400
+    ],
+    "at": [
+     0,
+     73,
+     -133
+    ],
+    "look": "brick"
+   },
+   {
+    "name": "water",
+    "box": [
+     74,
+     100,
+     60
+    ],
+    "at": [
+     37.4,
+     11,
+     -303
+    ],
+    "look": "water"
+   },
+   {
+    "name": "cable_top",
+    "cylinder": [
+     2.5,
+     122
+    ],
+    "axis": "z",
+    "at": [
+     0,
+     0,
+     -56
+    ],
+    "look": "black"
+   },
+   {
+    "name": "cable_side",
+    "cylinder": [
+     2.5,
+     41
+    ],
+    "axis": "y",
+    "at": [
+     0,
+     18,
+     -117
+    ],
+    "look": "black"
+   },
+   {
+    "name": "cable",
+    "cylinder": [
+     2.5,
+     123
+    ],
+    "axis": "z",
+    "at": [
+     0,
+     36,
+     -176
+    ],
+    "look": "black"
+   }
+  ],
+  "labels": {
+   "panel": [
+    "Solar panel",
+    "keeps the battery full",
+    "l"
+   ],
+   "hood": [
+    "Hood",
+    "printed, keeps rain out",
+    "l"
+   ],
+   "radio": [
+    "XIAO + LoRa radio",
+    "sends the alarm",
+    "l"
+   ],
+   "battery": [
+    "LiPo battery",
+    "built in",
+    "l"
+   ],
+   "case_bracket": [
+    "Case bracket",
+    "holds the case off the wall",
+    "r"
+   ],
+   "cable": [
+    "Cable",
+    "up to 10 m, drawn short",
+    "l"
+   ],
+   "float_mount": [
+    "Float mount",
+    "joint sealed in epoxy",
+    "r"
+   ],
+   "float": [
+    "Float",
+    "rises with the water",
+    "l"
+   ],
+   "float_guard": [
+    "Float guard",
+    "keeps leaves out",
+    "r"
+   ],
+   "water": [
+    "Flood water",
+    "lifts the float",
+    "l"
+   ],
+   "wall": [
+    "Wall",
+    "",
+    "r"
+   ]
+  }
+ },
+ "exploded": {
+  "rows": [
+   "panel",
+   "shade",
+   [
+    "spacers",
+    "wire_sleeve"
+   ],
+   "hood",
+   "radio",
+   "tray",
+   [
+    "battery",
+    "heat_switch"
+   ],
+   "base",
+   "case_bracket",
+   "float_mount",
+   "float_switch",
+   "float",
+   "float_guard"
+  ],
+  "labels": {
+   "panel": [
+    "Solar panel",
+    ""
+   ],
+   "shade": [
+    "Sunshade",
+    "printed",
+    "l"
+   ],
+   "spacers": [
+    "Spacers",
+    "printed",
+    "l"
+   ],
+   "hood": [
+    "Hood",
+    "printed"
+   ],
+   "radio": [
+    "XIAO + LoRa radio",
+    "Wio-SX1262, 865 MHz"
+   ],
+   "tray": [
+    "Tray",
+    "printed"
+   ],
+   "battery": [
+    "LiPo battery",
+    "protected"
+   ],
+   "heat_switch": [
+    "Heat switch",
+    "stops charging when hot"
+   ],
+   "base": [
+    "Base",
+    "printed"
+   ],
+   "case_bracket": [
+    "Case bracket",
+    "printed"
+   ],
+   "float_mount": [
+    "Float mount",
+    "printed"
+   ],
+   "float_switch": [
+    "Float switch",
+    "stem and nut"
+   ],
+   "float": [
+    "Float",
+    "slides on the stem"
+   ],
+   "float_guard": [
+    "Float guard",
+    "printed"
+   ],
+   "wire_sleeve": [
+    "Wire sleeve",
+    "printed",
+    "r"
+   ]
+  }
+ }
+}
