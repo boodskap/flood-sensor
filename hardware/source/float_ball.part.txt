@@ -1,0 +1,12 @@
+partdown 3
+part "Float" {
+  bought
+  designation "Comes with the float switch, with a magnet inside"
+  material "Polypropylene foam and magnet" (density: 600 kg/m3)
+  color "#f7f7f5"
+  // rough: size and weight differ between sellers
+  sketch plan on xy { ring = circle(d: 23 mm) - circle(d: 9.4 mm) }
+  body = extrude(plan, 22 mm)
+  soft = fillet(edges(body.top + body.bottom, body.sides, convex), 3 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

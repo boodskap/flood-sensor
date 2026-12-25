@@ -1,0 +1,35 @@
+partdown 3
+part "Float guard" {
+  material "ASA" (density: 1070 kg/m3)
+  color "#5f9ea8"
+  made by print(walls: 4, infill: 60)
+  or made by print(walls: 4, infill: 60), material "PETG"
+
+  // Keeps leaves, bags and knocks off the float, and lets water, air and silt through.
+  // It comes off with two screws for cleaning, without touching the sealed joint.
+  param inner = 35 mm in 28..50 mm "Inside diameter"
+  param length = 50 mm in 40..90 mm "Length"
+  param slot_w = 5 mm in 3..8 mm "Slot width"
+  let wall = 3 mm
+  let flange_t = 4 mm
+
+  // Drawn hanging down from the mount
+  sketch flange_plan on xy {
+    ring = circle(d: inner + 2 * wall)
+    ears = rect(66 mm, 15 mm, corner: 7 mm)
+  }
+  flange = extrude(flange_plan, flange_t, down: true)
+  sketch tube_plan on xy { tube = circle(d: inner + 2 * wall) }
+  tube = extrude(tube_plan, length, down: true)
+  // Room for the float. It is open below, so that a finger can lift the float for the monthly test
+  sketch room_plan on tube.end { room = circle(d: inner) }
+  room = cut(room_plan)
+  // Slots all round. They begin right under the flange, so that no air stays trapped above the float
+  sketch slot_plan on tube.end { rays = spin(rect(inner + 2 * wall + 4 mm, slot_w), count: 5, step: 36 deg) }
+  slots = cut(slot_plan, from: 6 mm, depth: length - flange_t - 6 mm)
+  // Two M2.5 x 10 screws go up into the mount
+  screws = hole(flange.end, at: [[-27 mm, 0], [27 mm, 0]], d: 2.8 mm)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(origin: [27 mm, 0, 0], z: [0, 0, 1])
+}

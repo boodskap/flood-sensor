@@ -1,0 +1,55 @@
+partdown 3
+part "Float mount" {
+  material "ASA" (density: 1070 kg/m3)
+  color "#e08a3c"
+  made by print(walls: 6, infill: 60)
+  or made by print(walls: 6, infill: 60), material "PETG"
+
+  param plate_w = 78 mm in 74..110 mm "Wall plate width"
+  param plate_h = 104 mm in 100..160 mm "Wall plate height"
+  param plate_t = 9 mm in 6..12 mm "Wall plate thickness"
+  param thread_d = 10.5 mm in 8..18 mm "Hole for the float switch's thread"
+  param cup = 32 mm in 28..40 mm "Room for the nut and the joints"
+  let floor_t = 4 mm
+  let outside = cup + 6 mm
+  let cup_h = 34 mm
+  let back_y = outside / 2 + plate_t - 2 mm
+
+  // Cup that is filled with epoxy: it keeps the water out of the joints and the two resistors
+  sketch cup_plan on xy { outline = rect(outside, outside, corner: 9 mm) }
+  cup_body = extrude(cup_plan, cup_h)
+  // Ears that the guard is screwed to from below. They run back into the plate, so that a knock
+  // on the guard goes straight into it
+  sketch ear_plan on xy { ears = rect(66 mm, back_y - 1 mm + 7.5 mm, center: [0, (back_y - 1 mm - 7.5 mm) / 2], corner: [7 mm, 7 mm, 0, 0]) }
+  ears = extrude(ear_plan, 14 mm)
+  // Plate against the wall or post
+  sketch plate_plan on xz(-back_y) { outline = rect(plate_w, plate_h, center: [0, plate_h / 2], corner: [6 mm, 6 mm, 0, 0]) }
+  plate = extrude(plate_plan, plate_t)
+  // Eases the corners where a knock would tear the cup off the plate
+  roots = fillet(edges(plate.end, cup_body.sides + ears.sides + ears.top, concave), 2.5 mm)
+  // The same where the ears carry the guard
+  ear_roots = fillet(edges(ears.top, cup_body.sides, concave), 3 mm)
+  // Room for the nut, the joints and the epoxy
+  sketch room_plan on cup_body.top { room = rect(cup, cup, corner: 6 mm) }
+  room = cut(room_plan, depth: cup_h - floor_t)
+  // The float switch's thread comes up here
+  thread_hole = hole(cup_body.bottom, at: [0, 0], d: thread_d)
+  // Pilots for the guard's two M2.5 x 10 screws
+  pilots = hole(ears.bottom, at: [[-27 mm, 0], [27 mm, 0]], d: 2.1 mm, depth: 8 mm)
+  // Shallow channel, so that the plate sits firmly on a round pipe or post
+  sketch channel_plan on plate.start { channel = rect(24 mm, plate_h + 2 mm, center: [0, plate_h / 2]) }
+  channel = cut(channel_plan, depth: 3 mm)
+  // Four screws of 5 mm, beside and above the cup where a screwdriver reaches them.
+  // why: the lower two sit beside the cup, because a knock on the guard broke the plate when they were higher
+  screws = hole(plate.end, at: [[-30 mm, back_y - plate_t, 25 mm], [30 mm, back_y - plate_t, 25 mm], [-22 mm, back_y - plate_t, 90 mm], [22 mm, back_y - plate_t, 90 mm]], d: 5.5 mm)
+  // Or two steel bands up to 13 mm wide around a post
+  sketch band_plan on xz(-back_y + plate_t) { bands = repeat(rect(3.5 mm, 14 mm, corner: 1 mm), at: [[-33 mm, 50 mm], [33 mm, 50 mm], [-33 mm, 88 mm], [33 mm, 88 mm]]) }
+  bands = cut(band_plan)
+  // Cable ties hold the cable here, so that a pull does not reach the joints
+  sketch tie_plan on xz(-back_y + plate_t) { ties = repeat(rect(2 mm, 5 mm), at: [[-5 mm, 52 mm], [5 mm, 52 mm], [-5 mm, 88 mm], [5 mm, 88 mm]]) }
+  ties = cut(tie_plan)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame wall_face = place(origin: [0, back_y, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(cup_body.bottom, at: [13 mm, 0])
+}

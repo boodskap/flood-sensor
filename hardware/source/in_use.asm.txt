@@ -1,0 +1,32 @@
+partdown 3
+// For the picture only: the sensor on an example wall
+assembly "On a wall" {
+  use wall = part("example_wall.part")
+  use base = part("base.part")
+  use hood = part("hood.part")
+  use tray = part("tray.part")
+  use shade = part("shade.part")
+  use spacers = part("spacer.part", copies: 4)
+  use wire_sleeve = part("spacer.part", bore: 4 mm)
+  use panel = part("panel.part")
+  use case_bracket = part("post_bracket.part")
+  use float_mount = part("float_mount.part")
+  use float_switch = part("float_switch.part")
+  use float = part("float_ball.part")
+  use float_guard = part("float_guard.part")
+
+  joint tray_on = fixed(base.home, tray.home, same_way: true)
+  joint hood_on = fixed(base.home, hood.home, same_way: true)
+  joint spacers_on = fixed(hood.posts, spacers.foot)
+  joint sleeve_on = fixed(hood.wire_seat, wire_sleeve.foot)
+  joint shade_on = fixed(wire_sleeve.head, shade.seat)
+  joint panel_on = fixed(shade.panel_seat, panel.foot)
+  joint bracket_on = fixed(base.home, case_bracket.seat, same_way: true)
+  joint float_switch_on = fixed(float_mount.seat, float_switch.thread_top, same_way: true)
+  joint guard_on = fixed(float_mount.seat, float_guard.seat, same_way: true)
+  // Rising water lifts the float
+  joint lift = prismatic(float_switch.slide, float.foot, limit: 0 mm..8 mm, at: 0 mm, same_way: true)
+
+  joint case_at = fixed(wall.case_place, case_bracket.post_face)
+  joint float_at = fixed(wall.float_place, float_mount.wall_face)
+}

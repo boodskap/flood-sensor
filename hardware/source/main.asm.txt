@@ -1,0 +1,40 @@
+partdown 3
+assembly "Solar flood sensor" {
+  use base = part("base.part")
+  use hood = part("hood.part")
+  use tray = part("tray.part")
+  use shade = part("shade.part")
+  use spacers = part("spacer.part", copies: 4)
+  use wire_sleeve = part("spacer.part", bore: 4 mm)
+  use battery = part("battery.part")
+  use heat_switch = part("heat_switch.part")
+  use radio = part("radio.part")
+  use panel = part("panel.part")
+  use case_bracket = part("post_bracket.part")
+  use float_mount = part("float_mount.part")
+  use float_switch = part("float_switch.part")
+  use float = part("float_ball.part")
+  use float_guard = part("float_guard.part")
+
+  joint tray_on = fixed(base.home, tray.home, same_way: true)
+  joint hood_on = fixed(base.home, hood.home, same_way: true)
+  joint spacers_on = fixed(hood.posts, spacers.foot)
+  joint sleeve_on = fixed(hood.wire_seat, wire_sleeve.foot)
+  joint shade_on = fixed(wire_sleeve.head, shade.seat)
+  joint panel_on = fixed(shade.panel_seat, panel.foot)
+  joint bracket_on = fixed(base.home, case_bracket.seat, same_way: true)
+  frame battery_at = place(origin: [0, 0, 9.75 mm], z: [0, 0, 1])
+  frame switch_at = place(origin: [21.9 mm, 0, 9.75 mm], z: [0, 0, 1])
+  frame radio_at = place(origin: [21.5 mm, 0, 17.35 mm], z: [0, 0, 1])
+  joint battery_in = fixed(battery_at, battery.foot)
+  joint switch_in = fixed(switch_at, heat_switch.foot)
+  joint radio_in = fixed(radio_at, radio.foot)
+  joint float_switch_on = fixed(float_mount.seat, float_switch.thread_top, same_way: true)
+  joint guard_on = fixed(float_mount.seat, float_guard.seat, same_way: true)
+  // Rising water lifts the float
+  joint lift = prismatic(float_switch.slide, float.foot, limit: 0 mm..8 mm, at: 0 mm, same_way: true)
+
+  // The float mount goes low on the same wall, up to 10 m of cable away. Here it is drawn close by.
+  frame float_place = place(origin: [0, 36 mm, -250 mm], z: [0, 0, 1])
+  joint float_at = fixed(float_place, float_mount.seat, same_way: true)
+}

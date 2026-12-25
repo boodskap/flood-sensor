@@ -1,0 +1,276 @@
+# Flood Sensor
+
+A small solar sensor that you can print and build yourself. It tells you when water has risen to a height that you choose: in a yard, at a gate or a parking space, beside a drain, in a stairwell or a basement.
+
+![The solar case high on a wall, with a cable down to the float in its guard](docs/images/on_a_wall.png)
+
+> [!IMPORTANT]
+> This is a proof of concept, meant for a company to take and develop into a finished product. The program compiles and its logic is tested on a computer, but nothing has been printed, wired, run on real boards or put in water yet. Have someone qualified check the design and the wiring before you use it.
+
+> [!CAUTION]
+> **This is a convenience, not a safety device.** Do not rely on it to protect people, animals or valuables, or to decide whether it is safe to stay, sleep, walk or drive somewhere. A warning can be late or never come. Follow the official warnings. Never walk into flood water to look at the sensor: it hides holes and open drains, and it can be live where mains wiring is under water.
+
+## What it does
+
+- **Warns when the water reaches the float,** normally within about 15 seconds, and says it again every ten minutes while the water stays.
+- **Tells you when the water has gone,** five minutes after the float has sunk.
+- **Ignores splashes and passing waves.** The float has to be up for ten seconds.
+- **Knows a broken cable from a flood.** A cut or shorted cable reads as "sensor needs checking", not as high water, and not as "all is well".
+- **Keeps the electronics out of the water.** Only the float and its cable are down there.
+- **Runs on sunlight.** By our calculation the battery alone lasts about [nine months](#battery), so weeks of monsoon clouds should not matter.
+- **Uses the home receiver or LoRaWAN.** It reports to the [LoRa Receiver](https://github.com/boodskap/lora-receiver), which can pass the readings on to [Boodskap](https://boodskap.io), an IoT platform, or to a LoRaWAN gateway. You can switch later without opening it.
+
+```mermaid
+flowchart LR
+  F[Float in its guard] -- cable --> S[Solar case]
+  S -- LoRa --> R[Home receiver]
+  S -- LoRaWAN --> G[Gateway and network server]
+  R -- home Wi-Fi --> B[Boodskap]
+  G --> B
+```
+
+For a leak on an indoor floor, the [leak sensor](https://github.com/boodskap/leak-sensor) fits better. It notices a few drops.
+
+## Contents
+
+[Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Loading the firmware](#loading-the-firmware) · [Making the float](#making-the-float) · [Putting the case together](#putting-the-case-together) · [Fitting it](#fitting-it) · [Setting it up](#setting-it-up) · [LoRaWAN](#using-a-lorawan-gateway) · [Battery](#battery) · [Limits](#limits) · [To make this a product](#to-make-this-a-product)
+
+## Parts and cost
+
+About **₹3,050** for one sensor, before delivery. Prices were seen on Indian shops' pages in December 2026, and those marked "est." are our estimates. The home receiver is separate and costs about ₹3,100. One receiver serves all your sensors.
+
+| Part | About ₹ |
+|---|---|
+| Seeed XIAO nRF52840 with Wio-SX1262 radio and antenna, sold as a kit ([Robocraze](https://robocraze.com/products/seeed-studio-xiao-nrf52840-module-wio-sx1262-kit-for-meshtastic)) | 1,519 |
+| Vertical float switch, all polypropylene, M10 thread, with its nut. For example SEN-PPI35 ([Matha Electronics](https://www.mathaelectronics.com/product-category/electronic-components-hardwares/electro-mechanical-devices/switches/water-level/)) | 175 |
+| Clear epoxy, two parts, 165 g. One float needs about 35 g ([Flipkart](https://www.flipkart.com/high-tack-epoxy-ultra-clear-resin-hardener-potting-compound-adhesive/p/itm72376b4aad0c8)) | 297 |
+| LiPo cell 503035, 3.7 V 500 mAh, with protection board (price of a similar cell) | 299 |
+| JST plug and socket with wires, 2-pin ([Probots](https://probots.co.in/jst-sm-2-pin-connector-pair-15cm-wire.html)) | 39 |
+| Solar panel, 5 V 60 mA, 68 × 37 mm ([iFuture](https://ifuturetech.org/product/0-3w-5v-60ma-solar-panel-with-wire/)) | 75 |
+| KSD9700 heat switch, 40 °C, normally closed ([iFuture](https://ifuturetech.org/product/ksd9700-250v-5a-plastic-thermostatic-temperature-switch-nc-40-c/)) | 25 |
+| 1N5819 Schottky diode ([Quartz Components](https://quartzcomponents.com/products/1n5819-shottky-barrier-diode)) | 3 |
+| 1N4733A zener diode, 5.1 V 1 W ([pack of 5](https://www.electroncomponents.com/5V1-Zener-Diode-1W-IN4733)) | 15 |
+| Resistors: two 10 kΩ, one 2.2 kΩ, one 1 kΩ. Capacitor 100 nF | 10 (est.) |
+| 5 m of round two-core outdoor cable, up to 6 mm thick | 120 (est.) |
+| About 240 g of ASA filament | 240 (est.) |
+| Stainless screws, M2.5: four × 12 mm countersunk with nuts, four × 10 mm countersunk, six × 10 mm pan head, **three × 14 mm pan head for the tray**. Eight 5 mm screws with wall plugs, or steel bands | 130 (est.) |
+| Neutral-cure silicone, cable ties, foam tape, thin wire, heat-shrink tube | 100 (est.) |
+
+## Printing
+
+> [!TIP]
+> Measure the float switch, the solar panel and the battery cell before you print, because sellers do not state every size. The mount has a 10.5 mm hole for an M10 thread, and the guard is 35 mm wide inside for a float of about 23 mm. If yours differ, change `thread_d` in [`float_mount.part.txt`](hardware/source/float_mount.part.txt), and `inner` and `length` in [`float_guard.part.txt`](hardware/source/float_guard.part.txt). The thread has to be at least 10 mm long, for 4 mm of plastic and the nut.
+
+Print in ASA, which stands the sun, with a 0.4 mm nozzle and 0.2 mm layers. By our check nothing needs supports, and the files already lie the right way up.
+
+| File in [`hardware/stl`](hardware/stl) | Copies | Walls, infill |
+|---|---|---|
+| `case_base`, `sunshade` | 1 each | 4, 30% |
+| `hood` | 1 | 4, 20% |
+| `tray` | 1 | 3, 40% |
+| `wire_sleeve` | 1 | 4, 100% |
+| `spacer_print_4` | 4 | 4, 100% |
+| `case_bracket` | 1 | 5, 40% |
+| `float_mount` | 1 | 6, 60% |
+| `float_guard` | 1 | 4, 60% |
+
+[`all_printed_parts.3mf`](hardware/all_printed_parts.3mf) is a ready-arranged plate with a complete set and these settings. [`flood_sensor.step`](hardware/flood_sensor.step) is for changing the parts in a CAD program.
+
+## Wiring
+
+The diagram is also in [a PDF](docs/wiring_diagram.pdf) for printing.
+
+![Wiring diagram with every part named](docs/images/wiring.png)
+
+| From | To |
+|---|---|
+| Panel + | Heat switch, first leg |
+| Heat switch, second leg | 1N5819, plain end |
+| Heat switch, second leg | 1N4733A zener, striped end |
+| 1N5819, striped end | XIAO 5V |
+| 1N4733A zener, plain end | GND |
+| Panel − | GND |
+| Battery +, through the plug | XIAO BAT+ pad |
+| Battery −, through the plug | XIAO BAT− pad |
+| D6 | Cable, first wire, through 10 kΩ |
+| D0 | Cable, first wire, through 1 kΩ |
+| D0 | GND, through 100 nF |
+| Cable, second wire | GND |
+| **In the cup:** cable, first wire | Float switch, one wire, through 2.2 kΩ |
+| **In the cup:** 10 kΩ | Across the float switch's two wires |
+| **In the cup:** cable, second wire | Float switch, other wire |
+
+The radio board uses D1 to D5 and D8 to D10, so leave those free. The BAT pads are under the XIAO: solder that lead before the radio board covers them.
+
+**Why two resistors at the float?** They give each state its own voltage at D0, which the sensor reads for a moment every two seconds:
+
+| State | Resistance of the cable's end | At D0, about |
+|---|---|---|
+| Float down, all is well | 2.2 kΩ | 0.6 V |
+| Float up, high water | 12.2 kΩ | 1.8 V |
+| Cable cut | none | 3.3 V |
+| Cable shorted | 0 | 0 V |
+
+## Loading the firmware
+
+The program loads from the Arduino IDE over USB-C. **Fit the antenna before you power the radio.**
+
+1. In Preferences, add this board address: `https://files.seeedstudio.com/arduino/package_seeeduino_boards_index.json`
+2. In Boards Manager, install **Seeed nRF52 Boards**. In Library Manager, install **RadioLib 8.0.0**.
+3. Change the 16 numbers of `LINK_KEY` in [`config.h`](firmware/flood_sensor/config.h) to the ones in your receiver. The key in this repository is public, so anybody could pose as your sensor with it. Do not publish yours. This prints a new one, if you have Python:
+   ```sh
+   python3 -c "import secrets; print(', '.join('0x%02X' % b for b in secrets.token_bytes(16)))"
+   ```
+4. Open `firmware/flood_sensor`, choose **Seeed XIAO nRF52840**, and upload. If the port does not appear, press the reset button twice quickly.
+
+The light on the XIAO blinks green once when the radio works, and red five times when it does not.
+
+## Making the float
+
+This joint will be under water, so it decides whether the sensor works on the day. Take your time.
+
+![Section through the float mount: the float switch hangs in the guard, and its nut and all joints are in the cup above](docs/images/float_section.png)
+
+1. **Check the switch with a meter.** It has to be closed (it beeps) while the float hangs down, and open while you lift it. If it is the other way round, take off the ring at the end of the stem, turn the float over, and put the ring back.
+2. Put a little silicone under the switch's flange, push the thread up through the hole in the cup, and tighten the nut from above. Hand-tight and a quarter turn is enough for plastic.
+3. Tie the cable to the plate with the lower pair of slots. Pull on it: nothing in the cup may move.
+4. Solder the two resistors and the wires as in the diagram, and cover each joint with heat-shrink tube. Nothing may touch.
+5. **Measure at the far end of the cable:** about 2.2 kΩ with the float down, and about 12.2 kΩ with it lifted.
+6. Roughen the inside of the cup and the cable's jacket with sandpaper and wipe them clean, so that the epoxy sticks. Seal any gap round the nut with silicone.
+7. Stand the mount upright, and fill the cup with epoxy until all joints and 15 mm of the cable's jacket are under it. A thick layer can get hot while it sets, so pour it in two or three rounds, and follow the epoxy's instructions on gloves and fresh air.
+8. When it is hard, measure again. Screw on the guard with two M2.5 × 10 mm screws from below, and see that the float moves freely.
+9. **Leave the float and cup in a bucket of water for a day,** and measure once more. The two values must not have changed.
+
+Do step 9 before you trust it. Water that creeps into the joint lowers the resistance, and could then make high water look like low water. By our calculation this starts when the water conducts better than about 10 kΩ.
+
+## Putting the case together
+
+First load the firmware and try everything on the table.
+
+![Inside of the case: the tray with the radio, over the battery, on the bracket](docs/images/inside.png)
+
+1. Screw the case base to its bracket from below, with four countersunk M2.5 × 10 mm screws. A long side of the case faces the wall. Bring the float's cable up through the bracket and the base.
+2. Strap both boards to the tray, and **finish all soldering before the battery goes into the case.** If you have to change the battery's plug, cut and solder one wire at a time, so that the two never touch.
+3. Tape the battery to the base with the heat switch touching it, then screw the tray over them with three **M2.5 × 14 mm** screws. Shorter ones barely grip, and the boards could then shift onto the battery.
+4. Put a cable tie round the float's cable inside the case, so that it cannot be pulled out.
+5. Stick the antenna flat inside the hood, on the long wall that will be away from the wall of the house.
+6. Screw the sunshade to the hood through the spacers with the four M2.5 × 12 mm screws and nuts, and lead the panel's wires down through the sleeve. Bond in the panel, and seal its edge, the sleeve and the screws with silicone.
+7. Plug in the battery and close the hood with four M2.5 × 10 mm screws. Seal the cable's hole from below.
+
+## Fitting it
+
+1. **Do it on a dry day,** and look for hidden cables and pipes before you drill.
+2. **Find the height at which it warns.** Hold the float mount in a bucket, add water slowly, and mark on the guard where the water stands when the receiver's page says that the water is rising. Expect a line about 2 cm below the cup. This is your warning line, because floats differ.
+3. **Choose the warning height.** Low enough to leave you time, and high enough that a normal heavy shower does not reach it. The guard has to end at least 1 cm above the ground, so the lowest height is about 4 cm. A place where water stands still is better than one where it rushes past.
+4. **Fix the float mount** upright with the guard below, to a wall or a firm post. Use four 5 mm screws, or two steel bands up to 13 mm wide. Keep it out of the way of feet and wheels.
+5. **Fix the case** well above the highest water that you can imagine, where the panel gets sun for some hours a day. The case sheds rain but is not made to go under water. For a basement, put the case outside or at a window and lead the cable down.
+6. Tie the cable to the wall, and let it hang in a loop below the case, so that rain drips off the loop.
+7. Lift the float with a finger from below for 15 seconds. The receiver's page should say that the water is rising. Let go, and it should say that it has gone after about five minutes.
+
+**Every month, and before the monsoon:** lift the float as in step 7, and rinse out mud, leaves and insects. Two screws take the guard off. A float that is stuck in dirt cannot warn you, and the sensor cannot notice that by itself.
+
+## Setting it up
+
+Set up the [LoRa Receiver](https://github.com/boodskap/lora-receiver) and open its web page. The sensor has its own card there. Open the card's settings to give it a name.
+
+It reports at once when something changes, every ten minutes while the water is high, and otherwise every hour to show that it still works:
+
+| Name | Meaning |
+|---|---|
+| `water_high` | whether the water has reached the float. The receiver warns when this says yes |
+| `sensor_fault` | whether the float's cable is cut or shorted. The receiver warns here too |
+| `count` | how often the water rose since the sensor was started |
+| `battery_mv`, `charging`, `battery_low` | its battery |
+
+If the cable breaks while the water is high, `water_high` stays yes, because nothing says that the water has gone.
+
+There is one setting, `period_s`: the time between reports while nothing happens, 3600 seconds at first. Change it on the receiver's web page, over LoRaWAN, or by USB: connect the XIAO, open the Arduino IDE's Serial Monitor with line ending "New Line", and type `help`. Closing the Serial Monitor starts the sensor again. A setting sent by radio arrives with the sensor's next report.
+
+**For two heights,** such as "look out" and "move the car now", build two sensors.
+
+## Using a LoRaWAN gateway
+
+You need a LoRaWAN gateway in range and a network server, such as The Things Stack or ChirpStack 4. The firmware is set to India's IN865 band.
+
+1. Over USB, type `show` to see the DevEUI. Register it on your network server as an OTAA device, Class A, LoRaWAN 1.0.4 with regional parameters RP002-1.0.4, and then type:
+   ```
+   joineui 0000000000000000
+   appkey  <the 32 digits from the network server>
+   link lorawan
+   ```
+2. Paste [`lorawan/payload_formatter.js`](lorawan/payload_formatter.js) into the network server, for uplinks and downlinks.
+3. To change a setting, send a downlink on port 1, such as `{"period_minutes": 30}`. `{"link": "receiver"}` goes back to the home receiver.
+
+LoRaWAN allows only a little sending each hour. The first warning normally still goes out at once, but the repeats while the water stays come less often. For a place that floods often, the home receiver is the better choice.
+
+## Battery
+
+**Expected life without any sun: about nine months.** This is a calculation and not a measurement, from about 400 usable mAh:
+
+| Use | mAh a day |
+|---|---|
+| The cell's own loss | 0.5 |
+| Sleeping, and looking at the float every two seconds | 0.6 |
+| 24 hourly reports | 0.25 |
+| **Together** | **about 1.4** |
+
+Each day of high water adds about 1.5 mAh for the repeated reports. Sums like these tend to be hopeful, and heat and a weak radio link shorten the life. The panel gives up to 60 mA, so an hour of good sun should be far more than a day's use. Below 3.55 V the receiver says that the battery is low.
+
+Solar charging stops while the battery is above 40 °C, which on a hot day can mean that it charges only in the morning and evening. To charge by hand, take the hood off and use the XIAO's USB-C socket, indoors. The heat switch does not act on USB charging.
+
+> [!WARNING]
+> - Do not use a swollen, dented, wet or unprotected cell.
+> - In full summer sun, measure the temperature inside the case before you leave it there for good. Lithium cells usually must not get hotter than 60 °C.
+
+## Limits
+
+- **One height, one place.** It says that the water has reached the float. It does not know how deep the water is, how fast it rises, or what happens elsewhere.
+- **A stuck float looks like dry ground.** Mud, plastic bags, insects or a jammed magnet can hold it down. Only the monthly test shows that.
+- **No receiver, no message.** Storms bring power cuts. If the receiver, its power or your internet is off, no warning reaches you, though the sensor keeps trying. The receiver shows a warning on its display and web page. For a message on your phone, set one up in Boodskap or on your LoRaWAN network. Put the receiver and the Wi-Fi router on a small battery backup, and high up.
+- **Silence is not good news.** If the hourly reports stop, look at the sensor.
+- **Water blocks the radio.** If the case itself goes under, it falls silent.
+- **Strength is only a calculation.** In a computer check of the float mount, held by four screws at 60 °C, a sideways push of 100 N (about 10 kg) on the guard gave an estimated 3.1 times the strength it needs. A poor print could break at about that push. The guard, the bands, the screws, fast water and floating timber were not checked.
+- **Lightning.** A long cable outdoors near a storm can destroy the electronics. The 1 kΩ resistor and the capacitor are no lightning protection.
+- **Dirty water.** Oil, sewage, salt and cold were not tested. Wash your hands after you clean the guard. Do not use it in drinking water, or where fuel or gas can collect.
+- **Radio rules.** The home link uses 865.4 MHz, in India's licence-exempt 865 to 868 MHz band. Other countries have other rules. Readings to the home receiver are signed, so they cannot be forged without your key, but they are not encrypted.
+
+## To make this a product
+
+**Untested so far:** the print, the wiring, the seal of the cup under water, the float in dirty water, the height at which it switches, the radio range, the battery life, rain, summer heat and storms.
+
+**What to improve**
+
+- A sealed probe from the factory, moulded onto its cable, with a pressure or capacitive sensor that measures the depth and cannot get stuck.
+- A way to test itself, such as a coil that lifts the float, so that nobody has to remember the monthly test.
+- Two or three heights on one cable, and a faster report rate while the water rises.
+- Protection against surges on the cable, and a case that survives being under water (IP67 or better).
+- A receiver with its own battery and a mobile network link, and a warning when a sensor falls silent.
+- A cell for high temperatures, or lithium iron phosphate, and a charger with a temperature sensor.
+- A different key in each unit, set at the factory, and encryption on the home link too.
+- Tests with a flood authority or a university before anybody uses it to warn the public.
+
+**What to look at for approval** (a starting point, not legal advice, so ask a test laboratory)
+
+| For | Look at |
+|---|---|
+| Radio in India | Equipment Type Approval (ETA) from the WPC wing |
+| Battery in India | BIS registration, IS 16046, which follows IEC 62133 |
+| Sending batteries | UN 38.3 |
+| Water and dust | IEC 60529 for the IP rating |
+| Surges on the cable | IEC 61000-4-5 |
+| Europe | CE marking under the Radio Equipment Directive, with EN 300 220 for this kind of radio |
+| Public flood warning | The national disaster and water authorities' own requirements. This design does not claim to meet any |
+
+## In this repository
+
+| Folder | What is in it |
+|---|---|
+| [`firmware/flood_sensor`](firmware/flood_sensor) | The program. `float_watch.h` decides what is high water and what is a broken cable. `sensor_node.h` and `sensor_link.h` are shared with other sensor products and come from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
+| [`lorawan`](lorawan) | Payload formatter for The Things Stack and ChirpStack |
+| [`hardware`](hardware) | STL, 3MF and STEP files, and the source of the 3D model in `source` |
+| [`docs`](docs) | Wiring diagram and pictures |
+| [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
+
+## License
+
+[MIT](LICENSE). The program uses [RadioLib](https://github.com/jgromes/RadioLib), which has the MIT license too.

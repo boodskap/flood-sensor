@@ -1,0 +1,19 @@
+partdown 3
+part "Float switch stem" {
+  bought
+  designation "Vertical float switch, all polypropylene, M10 thread, reed contact"
+  material "Polypropylene" (density: 900 kg/m3)
+  color "#f3f4f2"
+  // rough: sellers' sizes differ, and few state them. The thread is drawn as a plain rod.
+  sketch stem_plan on xy(-36 mm) { stem = circle(d: 8.4 mm) }
+  stem = extrude(stem_plan, 48 mm)
+  sketch flange_plan on xy(-3 mm) { flange = circle(d: 14 mm) }
+  flange = extrude(flange_plan, 3 mm)
+  sketch stop_plan on xy(-36 mm) { stop = circle(d: 11 mm) }
+  stop = extrude(stop_plan, 2 mm)
+  // The nut inside the cup
+  sketch nut_plan on xy(4 mm) { nut = ngon(6, across: 17 mm) }
+  nut = extrude(nut_plan, 5 mm)
+  frame thread_top = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame slide = place(origin: [0, 0, -34 mm], z: [0, 0, 1])
+}

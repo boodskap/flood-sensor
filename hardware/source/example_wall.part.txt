@@ -1,0 +1,13 @@
+partdown 3
+part "Example wall" {
+  bought
+  designation "An example, for the picture only"
+  mass 60 kg
+  color "#cfc8ba"
+  param w = 300 mm in 200..2000 mm "Width"
+  param h = 900 mm in 500..3000 mm "Height"
+  sketch plan on xz { outline = rect(w, h, center: [0, h / 2]) }
+  body = extrude(plan, 60 mm, down: true)
+  frame case_place = place(origin: [0, 0, h - 90 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame float_place = place(origin: [0, 0, 120 mm], z: [0, -1, 0], x: [1, 0, 0])
+}
