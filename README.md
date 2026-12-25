@@ -33,7 +33,7 @@ For a leak on an indoor floor, the [leak sensor](https://github.com/boodskap/lea
 
 ## Contents
 
-[How it fits together](#how-it-fits-together) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Loading the firmware](#loading-the-firmware) · [Making the float](#making-the-float) · [Putting the case together](#putting-the-case-together) · [Fitting it](#fitting-it) · [Setting it up](#setting-it-up) · [LoRaWAN](#using-a-lorawan-gateway) · [Battery](#battery) · [Limits](#limits) · [To make this a product](#to-make-this-a-product)
+[How it fits together](#how-it-fits-together) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Circuit board](#circuit-board) · [Loading the firmware](#loading-the-firmware) · [Making the float](#making-the-float) · [Putting the case together](#putting-the-case-together) · [Fitting it](#fitting-it) · [Setting it up](#setting-it-up) · [LoRaWAN](#using-a-lorawan-gateway) · [Battery](#battery) · [Limits](#limits) · [To make this a product](#to-make-this-a-product)
 
 ## How it fits together
 
@@ -60,7 +60,7 @@ About **₹3,200** for one sensor, before delivery. Prices were seen on Indian s
 | 1N4733A zener diode, 5.1 V 1 W ([pack of 5](https://www.electroncomponents.com/5V1-Zener-Diode-1W-IN4733)) | 15 |
 | Resistors: two 10 kΩ, one 2.2 kΩ, one 1 kΩ. Capacitor 100 nF | 10 (est.) |
 | 5 m of round two-core outdoor cable, up to 6 mm thick | 120 (est.) |
-| About 390 g of ASA filament | 390 (est.) |
+| About 395 g of ASA filament | 395 (est.) |
 | Stainless screws, M2.5: four × 12 mm countersunk with nuts, six × 10 mm pan head, **seven × 14 mm pan head for the tray and the case**. Eight 5 × 50 mm screws with wall plugs | 130 (est.) |
 | Neutral-cure silicone, cable ties, foam tape, thin wire, heat-shrink tube | 100 (est.) |
 
@@ -110,6 +110,8 @@ The diagram is also in [a PDF](docs/wiring_diagram.pdf) for printing.
 
 ### First: cut the D0 pin
 
+This is only for hand wiring. With the [circuit board](#circuit-board), the pin stays whole.
+
 The radio board has a resistor of its own, 10 kΩ from D0 to 3.3 V. It would shift the float's readings, so that low water could look like a flood and a shorted cable like low water. It would also use about 6 mAh a day, four times what the sensor needs. So do this **before you join the two boards:**
 
 1. Cut the XIAO's D0 pin flush with its black strip, so that it cannot enter the radio board. D0 is the first pin on the left with the USB socket at the top. If the pins are not soldered yet, pull that one out of the strip instead.
@@ -122,7 +124,7 @@ The program looks for this mistake too: it then reports "needs checking" and not
 
 The radio board uses D1 to D5 and D8 to D10, so leave those free. The BAT pads are under the XIAO: solder that lead before the radio board covers them.
 
-**Why two resistors at the float?** They give each state its own voltage at D0, which the sensor reads for a moment every two seconds. These are right only with the D0 pin cut:
+**Why two resistors at the float?** They give each state its own voltage at D0, which the sensor reads for a moment every two seconds. These are right only with the D0 pin cut, or on the circuit board:
 
 | State | Resistance of the cable's end | At D0, about |
 |---|---|---|
@@ -130,6 +132,56 @@ The radio board uses D1 to D5 and D8 to D10, so leave those free. The BAT pads a
 | Float up, high water | 12.2 kΩ | 1.8 V |
 | Cable cut | none | 3.3 V |
 | Cable shorted | 0 | 0 V |
+
+## Circuit board
+
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
+The board replaces the wiring above. The radio boards are the same bought ones, and the program does not change. The hand wiring stays the other way to build it.
+
+> [!IMPORTANT]
+> This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
+
+The files are in [`hardware/pcb`](hardware/pcb): a KiCad 9 project, the [schematic](hardware/pcb/fabrication/flood_sensor_schematic.pdf), the [assembly drawing](hardware/pcb/fabrication/flood_sensor_assembly_drawing.pdf), the [parts list](hardware/pcb/fabrication/flood_sensor_parts_list.csv) and the [files for the board maker](hardware/pcb/fabrication/flood_sensor_gerbers.zip). `board.py` is the short script that the project was made from.
+
+**What is different from the hand wiring**
+
+- **The XIAO's D0 pin stays whole.** The board does not connect it to the radio board, so the cut is only for hand wiring.
+- A transistor (Q1) is meant to keep a battery with swapped wires away from the XIAO. Check the wires with a meter all the same.
+- The zener and the diode are flat types with the same values, and the radio board has two capacitors at its supply.
+- **The 2.2 kΩ and one 10 kΩ resistor still belong in the float's cup,** as in the wiring diagram. They are not on the board.
+
+**Ordering**
+
+Two layers, 1.6 mm thick, lead-free finish. The parts list has no shop numbers, because we could not check them. Compare each part's direction in the maker's preview with the assembly drawing. The sockets and the two radio boards are soldered by hand. The other parts are 0805 or larger, so you can solder them yourself too.
+
+Measure your radio kit first. The height of its sockets (8.5 mm) and the thickness of both boards (1.2 mm) are our estimates.
+
+**Putting it together**
+
+1. Solder the small parts, then the four plug sockets.
+2. Solder a short stiff wire to each BAT pad under the XIAO, standing straight down. Put the XIAO on the board with these wires through the two inner holes, plus to plus. See that they touch nothing else, solder the 14 pins and then the two wires, and cut them short.
+3. Solder two rows of seven pins for the radio board. Plug it on **face down, with its button at the end marked BUTTON.** The wrong way round puts the supply on the wrong pins. Fit the antenna.
+4. Cut all legs under the board to 2 mm or less. Check with a meter that BAT+ and GND, 3V3 and GND, and 5V and GND are not joined.
+5. First power it from USB only, without the battery, and load the program.
+6. Unplug USB. Check the battery plug's plus and minus with a meter, and then plug it in.
+
+| Plug | For | Type |
+|---|---|---|
+| BATTERY | The cell | JST PH, 2 pins |
+| SOLAR | The panel | JST XH, 2 pins |
+| HEAT SW | The heat switch, on the two outer pins, either way round | JST XH, 3 pins |
+| FLOAT | The float's cable: first wire on F, second wire on G. The two middle pins stay empty | JST XH, 4 pins |
+
+**In the case**
+
+**Cut the pins under the board short, and stick insulating (Kapton) tape over the heads of the tray's screws.** Two of these steel heads sit under the board, near the radio boards' pins, and could short them.
+
+The board lies on the tray, on 2.5 mm foam tape that does not conduct electricity. A 2.5 mm wide cable tie, at least 150 mm long, goes round the tray, the board and both radio boards. It sits in the notches of the tray and the board. Bring the wires up through the tray's opening beside the plugs, with the cable's jacket ending below the tray. There are no screws over the battery.
+
+The board needs the taller hood and the tray with the two notches, which are the ones in this repository. By our check on the computer, nothing touches. The pictures of the radio boards are simplified.
 
 ## Loading the firmware
 
@@ -170,7 +222,7 @@ First load the firmware and try everything on the table.
 ![Inside of the case: the tray with the radio, over the battery, on the bracket](docs/images/inside.png)
 
 1. Screw the case base to its bracket from below, with four M2.5 × 14 mm pan head screws. Their heads sink into the shelf. A long side of the case faces the wall. Bring the float's cable up through the bracket and the base.
-2. Strap both boards to the tray, and **finish all soldering before the battery goes into the case.** If you have to change the battery's plug, cut and solder one wire at a time, so that the two never touch.
+2. Strap both boards to the tray, or put the [circuit board](#circuit-board) on it, and **finish all soldering before the battery goes into the case.** If you have to change the battery's plug, cut and solder one wire at a time, so that the two never touch.
 3. Tape the battery to the base with the heat switch touching it, then screw the tray over them with three **M2.5 × 14 mm** screws. Shorter ones barely grip, and the boards could then shift onto the battery.
 4. Put a cable tie round the float's cable inside the case, so that it cannot be pulled out.
 5. Stick the antenna flat inside the hood, on the long wall that will be away from the wall of the house.
@@ -186,7 +238,7 @@ First load the firmware and try everything on the table.
 4. **Fix the float mount** upright with the guard below, to a wall or a firm post. Use four 5 mm screws. **Do not hang it or the case on steel bands:** in our simulation both were too weak that way. Keep it out of the way of feet and wheels.
 5. **Fix the case** with four 5 mm screws, well above the highest water that you can imagine, where the panel gets sun for some hours a day. The case sheds rain but is not made to go under water. For a basement, put the case outside or at a window and lead the cable down.
 6. Tie the cable to the wall, and let it hang in a loop below the case, so that rain drips off the loop.
-7. Lift the float with a finger from below for 15 seconds. The receiver's page should say that the water is rising. Let go, and it should say that it has gone after about five minutes. **Do this test on every unit.** If the page says that the sensor needs checking, look at the cable, the resistors and the cut D0 pin.
+7. Lift the float with a finger from below for 15 seconds. The receiver's page should say that the water is rising. Let go, and it should say that it has gone after about five minutes. **Do this test on every unit.** If the page says that the sensor needs checking, look at the cable, the resistors and, in a hand-wired unit, the cut D0 pin.
 
 **Every month, and before the monsoon:** lift the float as in step 7, and rinse out mud, leaves and insects. Two screws take the guard off. A float that is stuck in dirt cannot warn you, and the sensor cannot notice that by itself.
 
@@ -235,7 +287,7 @@ LoRaWAN allows only a little sending each hour. The first warning normally still
 | 24 hourly reports | 0.25 |
 | **Together** | **about 1.4** |
 
-These figures are for a unit with the [D0 pin cut](#first-cut-the-d0-pin). Without the cut, about 6 mAh a day more is used, and the battery would last less than two months.
+These figures are for a unit on the [circuit board](#circuit-board), or wired by hand with the [D0 pin cut](#first-cut-the-d0-pin). By hand without the cut, about 6 mAh a day more is used, and the battery would last less than two months.
 
 Each day of high water adds about 1.5 mAh for the repeated reports. Sums like these tend to be hopeful, and heat and a weak radio link shorten the life. The panel gives up to 60 mA, so an hour of good sun should be far more than a day's use. Below 3.55 V the receiver says that the battery is low.
 
@@ -256,13 +308,13 @@ Solar charging stops while the battery is above 40 °C, which on a hot day can m
 
   | Load | Case bracket | Float mount |
   |---|---|---|
-  | Pushed down | 5.3 | 4.8 |
+  | Pushed down | 5.5 | 4.8 |
   | Pulled off the wall | 2.1 | 2.3 |
   | Pushed sideways | 3.0 | 5.4 |
-  | The case's weight for ten years | 8.3 | not simulated |
+  | The case's weight for ten years | 8.6 | not simulated |
 
   A poor print could break at about 60 N (6 kg). The guard, the screws, the wall plugs, fast water and floating timber were not checked. Do not put it where it could fall on somebody.
-- **Brackets printed before 25 December 2026, 22:40 India time, are too weak.** Do not use them. The new ones have no slots for bands.
+- **Do not use a case bracket, float mount or hood printed from files older than 25 December 2026, 23:00 India time.** The first brackets were too weak. The new hood is 3 mm taller, for the circuit board, and pulls harder on its bracket, so that has a thicker shelf now.
 - **Lightning.** A long cable outdoors near a storm can destroy the electronics. The 1 kΩ resistor and the capacitor are no lightning protection.
 - **Dirty water.** Oil, sewage, salt and cold were not tested. Wash your hands after you clean the guard. Do not use it in drinking water, or where fuel or gas can collect.
 - **Radio rules.** The home link uses 865.4 MHz, in India's licence-exempt 865 to 868 MHz band. Other countries have other rules. Readings to the home receiver are signed, so they cannot be forged without your key, but they are not encrypted.
@@ -273,6 +325,7 @@ Solar charging stops while the battery is above 40 °C, which on a hot day can m
 
 **What to improve**
 
+- One circuit board with its own certified radio module, in place of the two bought boards on a carrier.
 - A sealed probe from the factory, moulded onto its cable, with a pressure or capacitive sensor that measures the depth and cannot get stuck.
 - A way to test itself, such as a coil that lifts the float, so that nobody has to remember the monthly test.
 - Two or three heights on one cable, and a faster report rate while the water rises.
@@ -301,6 +354,7 @@ Solar charging stops while the battery is above 40 °C, which on a hot day can m
 | [`firmware/flood_sensor`](firmware/flood_sensor) | The program. `float_watch.h` decides what is high water and what is a broken cable. `sensor_node.h` and `sensor_link.h` are shared with other sensor products and come from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
 | [`lorawan`](lorawan) | Payload formatter for The Things Stack and ChirpStack |
 | [`hardware`](hardware) | STL, 3MF and STEP files, and the source of the 3D model in `source` |
+| [`hardware/pcb`](hardware/pcb) | The circuit board: KiCad project, and the files to order it in `fabrication` |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
 

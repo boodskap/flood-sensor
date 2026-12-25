@@ -36,6 +36,9 @@ part "Electronics tray" {
     ties = repeat(rect(3.4 mm, 1.8 mm), at: [[-13 mm, 11.5 mm], [-13 mm, -20.3 mm], [22 mm, 10.6 mm], [22 mm, -10.6 mm]])
   }
   ties = cut(ties_plan)
+  // One long cable tie runs in these two notches, over the circuit board and both radio boards
+  sketch board_tie_plan on deck_plate.top { board_tie = repeat(rect(4 mm, 2.4 mm), at: [[22 mm, 20.3 mm], [22 mm, -20.3 mm]]) }
+  board_tie = cut(board_tie_plan)
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
   frame deck_top = place(deck_plate.top, at: [0, 0])
   frame print_bed = place(deck_plate.top, at: [5 mm, 0])

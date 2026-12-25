@@ -9,7 +9,7 @@ part "Case bracket" {
   // why: metal or a wet wall close behind the antenna spoils its range. With 30 mm here, the antenna in the
   // hood's far wall is about 85 mm from the wall, near a quarter of the radio's 347 mm wave.
   param gap = 30 mm in 15..50 mm "From the wall plate to the case"
-  param shelf_t = 12 mm in 10..14 mm "Shelf thickness"
+  param shelf_t = 14 mm in 12..16 mm "Shelf thickness"
   param plate_t = 10 mm in 8..14 mm "Wall plate thickness"
   param plate_w = 92 mm in 88..120 mm "Wall plate width"
   param plate_h = 122 mm in 122..160 mm "Wall plate height"
@@ -29,8 +29,8 @@ part "Case bracket" {
   cheek = extrude(cheek_plan, 8 mm)
   other_cheek = mirror(cheek, across: yz)
 
-  // STANDARD MOUNT: M2.5 x 14 pan head screws come up through the shelf into the case's base, heads sunk 4 mm
-  mount = hole(shelf.end, at: [[-15 mm, 16 mm, -shelf_t], [15 mm, 16 mm, -shelf_t], [15 mm, -16 mm, -shelf_t], [-15 mm, -16 mm, -shelf_t]], d: 2.8 mm, counterbore_d: 6 mm, counterbore_depth: 4 mm)
+  // STANDARD MOUNT: M2.5 x 14 pan head screws come up through the shelf into the case's base, heads sunk so that 8 mm of shelf stays
+  mount = hole(shelf.end, at: [[-15 mm, 16 mm, -shelf_t], [15 mm, 16 mm, -shelf_t], [15 mm, -16 mm, -shelf_t], [-15 mm, -16 mm, -shelf_t]], d: 2.8 mm, counterbore_d: 6 mm, counterbore_depth: shelf_t - 8 mm)
   // The float's cable comes up here, out of the rain
   cable_hole = hole(shelf.end, at: [[0, 0, -shelf_t]], d: 10 mm)
   // Eases the corners where the load runs from the cheeks into the plate
