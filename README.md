@@ -8,8 +8,8 @@ A small solar sensor that you can print and build yourself. It tells you when wa
 
 ![The board with the radio boards on it](docs/images/pcb_assembled.png)
 
-> [!IMPORTANT]
-> This is a proof of concept, meant for a company to take and develop into a finished product. The program compiles and its logic is tested on a computer, but nothing has been printed, wired, run on real boards or put in water yet. Have someone qualified check the design and the wiring before you use it.
+> [!NOTE]
+> This is an open-source prototype, shared for you to build, learn from and improve. The programs are tested on a computer, and trying them on real boards is the next step. Please review the design for your own needs and use it at your own discretion. If you build one, we'd love to hear how it goes.
 
 > [!CAUTION]
 > **This is a convenience, not a safety device.** Do not rely on it to protect people, animals or valuables, or to decide whether it is safe to stay, sleep, walk or drive somewhere. A warning can be late or never come. Follow the official warnings. Never walk into flood water to look at the sensor: it hides holes and open drains, and it can be live where mains wiring is under water.
