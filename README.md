@@ -146,6 +146,8 @@ The board replaces the wiring above. The radio boards are the same bought ones, 
 > [!IMPORTANT]
 > This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
 
+**Try its shape on paper first.** Print the [paper template](hardware/pcb/fabrication/flood_sensor_paper_template.pdf) on A4 at 100 % ("Actual size"), check its rulers, stick it on card, cut it out and lay it in the printed case. It shows the outline, the screw holes and the height, not the circuit.
+
 The files are in [`hardware/pcb`](hardware/pcb): a KiCad 9 project, the [schematic](hardware/pcb/fabrication/flood_sensor_schematic.pdf), the [assembly drawing](hardware/pcb/fabrication/flood_sensor_assembly_drawing.pdf), the [parts list](hardware/pcb/fabrication/flood_sensor_parts_list.csv) and the [files for the board maker](hardware/pcb/fabrication/flood_sensor_gerbers.zip). `board.py` is the short script that the project was made from.
 
 **What is different from the hand wiring**
